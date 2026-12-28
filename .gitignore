@@ -1,0 +1,28 @@
+# Virtual environments
+.venv/
+.venv312/
+__pycache__/
+*.py[cod]
+
+# Backups and local caches
+*.bak
+.cache/
+.ipynb_checkpoints/
+
+# Model weights and checkpoints (keep Git lightweight; verified via SHA-256 manifests)
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+small_brain_big_reasoning_starter_kit/weights/
+small_brain_big_reasoning_starter_kit/runs/*/adapter/
+small_brain_big_reasoning_starter_kit/runs/*/ckpt/
+small_brain_big_reasoning_starter_kit/runs/adapter_backups/
+
+# Generated datasets & local eval output folders (reproducible via scripts)
+small_brain_big_reasoning_starter_kit/data/train_v2.jsonl
+small_brain_big_reasoning_starter_kit/dev200.jsonl
+small_brain_big_reasoning_starter_kit/dev200_inputs.jsonl
+small_brain_big_reasoning_starter_kit/dev_inputs.jsonl
+small_brain_big_reasoning_starter_kit/out_*/

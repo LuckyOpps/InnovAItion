@@ -1,0 +1,247 @@
+{
+  "label": "out_sft_v2_dev200",
+  "objective": 0.8293,
+  "split_acc": {
+    "all": 0.8293
+  },
+  "family_summary": {
+    "all:arith": {
+      "correct": 99,
+      "total": 125,
+      "acc": 0.792
+    },
+    "all:blood": {
+      "correct": 65,
+      "total": 75,
+      "acc": 0.8667
+    }
+  },
+  "n_total": 200,
+  "n_empty_answers": 0,
+  "empty_answers": [],
+  "blood_total": 75,
+  "blood_correct": 65,
+  "blood_errors_total": 10,
+  "blood_by_difficulty": {
+    "1": {
+      "correct": 16,
+      "total": 16,
+      "acc": 1.0
+    },
+    "2": {
+      "correct": 25,
+      "total": 28,
+      "acc": 0.8929
+    },
+    "3": {
+      "correct": 24,
+      "total": 31,
+      "acc": 0.7742
+    }
+  },
+  "blood_error_categories": {
+    "generation_flip": 8,
+    "inlaw_vs_blood_swap": 1,
+    "maternal_paternal_or_spouse_side_swap": 1
+  },
+  "blood_secondary_signals": {
+    "any_generation_delta_nonzero": 8,
+    "any_maternal_paternal_or_spouse_side_swap": 1,
+    "truncated_at_1024": 0
+  },
+  "blood_top_confusions": {
+    "aunt -> sister": 1,
+    "son-in-law -> brother-in-law": 1,
+    "father-in-law -> father": 1,
+    "daughter-in-law -> wife": 1,
+    "sister -> niece": 1,
+    "brother-in-law -> uncle": 1,
+    "grandson -> son": 1,
+    "aunt -> mother-in-law": 1,
+    "cousin -> nephew": 1,
+    "nephew -> brother": 1
+  },
+  "arith_by_difficulty": {
+    "1": {
+      "correct": 38,
+      "total": 43,
+      "acc": 0.8837
+    },
+    "2": {
+      "correct": 31,
+      "total": 41,
+      "acc": 0.7561
+    },
+    "3": {
+      "correct": 30,
+      "total": 41,
+      "acc": 0.7317
+    }
+  },
+  "arith_error_summary": {
+    "wrong_value": 25,
+    "unparseable_format": 1
+  },
+  "blood_errors": [
+    {
+      "id": "blood-77b7d97221a4",
+      "difficulty": 3,
+      "gold": "aunt",
+      "pred_raw": "sister",
+      "pred_norm": "sister",
+      "n_tokens": 148,
+      "category": "generation_flip",
+      "side_swap_signal": false,
+      "gen_delta": -1,
+      "gold_side": "paternal",
+      "pred_side": "unspecified",
+      "has_answer_line": true,
+      "text_tail": "o Zoya is Harsh's daughter.\nZoya is Harsh's daughter and Harsh is Omkar's father, so Zoya is Omkar's father's daughter, i.e. Omkar's sister.\nTherefore Zoya is Omkar's sister. (Zoya is stated to be female.)\nANSWER: sister",
+      "question": "Omkar is the son of Divya. Dev is the father of Zoya. Zoya is female. Harsh is Divya's husband. Harsh is the son of Dev. Bhavna is the mother of Zoya. Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. What is Zoya to Omkar? Complete the sentence \"Zoya is Omkar's ____.\" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word."
+    },
+    {
+      "id": "blood-6e73dd2391cf",
+      "difficulty": 3,
+      "gold": "son-in-law",
+      "pred_raw": "brother-in-law",
+      "pred_norm": "brother-in-law",
+      "n_tokens": 124,
+      "category": "generation_flip",
+      "side_swap_signal": false,
+      "gen_delta": 1,
+      "gold_side": "unspecified",
+      "pred_side": "maternal",
+      "has_answer_line": true,
+      "text_tail": "aughter, so Harsh is Leela's husband.\nHarsh is Leela's husband and Leela is Rohan's wife, so Harsh is Rohan's wife's husband, i.e. Rohan's brother-in-law.\nTherefore Harsh is Rohan's brother-in-law.\nANSWER: brother-in-law",
+      "question": "In a family, the following is known. Leela is the mother of Priya. Tanvi is Priya's daughter. Leela is the wife of Rohan. Harsh is the father of Tanvi. Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. How is Harsh related to Rohan? Complete the sentence \"Harsh is Rohan's ____.\" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word."
+    },
+    {
+      "id": "blood-c3fc6f3fb4ea",
+      "difficulty": 3,
+      "gold": "father-in-law",
+      "pred_raw": "father",
+      "pred_norm": "father",
+      "n_tokens": 84,
+      "category": "inlaw_vs_blood_swap",
+      "side_swap_signal": false,
+      "gen_delta": 0,
+      "gold_side": "maternal",
+      "pred_side": "unspecified",
+      "has_answer_line": true,
+      "text_tail": "o Arjun, so they can be ignored.\nChain of links: Karthik - Rohan - Karthik - Arjun.\nRohan is Karthik's child and Karthik is Arjun's father, so Rohan is Arjun's sibling.\nTherefore Karthik is Arjun's father.\nANSWER: father",
+      "question": "In a family, the following is known. Tanvi is Fatima's mother. Karthik is the father of Aarav. Karthik is the father of Rohan. Arjun is the husband of Fatima. Tanvi is the mother of Aarav. Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. Which relation does Karthik bear to Arjun? Complete the sentence \"Karthik is Arjun's ____.\" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word."
+    },
+    {
+      "id": "blood-a4bf51b83a42",
+      "difficulty": 3,
+      "gold": "daughter-in-law",
+      "pred_raw": "wife",
+      "pred_norm": "wife",
+      "n_tokens": 85,
+      "category": "generation_flip",
+      "side_swap_signal": false,
+      "gen_delta": 1,
+      "gold_side": "unspecified",
+      "pred_side": "unspecified",
+      "has_answer_line": true,
+      "text_tail": "Lakshmi.\nHarini is Kabir's daughter and Kabir is Arjun's son, so Harini is Arjun's daughter.\nDiya is Harini's mother and Harini is Arjun's daughter, so Diya is Arjun's wife.\nTherefore Diya is Lakshmi's wife.\nANSWER: wife",
+      "question": "In a family, the following is known. Kabir is Harini's father. Kabir is Arjun's son. Harini is the daughter of Diya. Arjun is the husband of Lakshmi. Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. How is Diya related to Lakshmi? Complete the sentence \"Diya is Lakshmi's ____.\" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word."
+    },
+    {
+      "id": "blood-fe7ccee05c72",
+      "difficulty": 2,
+      "gold": "sister",
+      "pred_raw": "niece",
+      "pred_norm": "niece",
+      "n_tokens": 104,
+      "category": "generation_flip",
+      "side_swap_signal": false,
+      "gen_delta": -1,
+      "gold_side": "unspecified",
+      "pred_side": "unspecified",
+      "has_answer_line": true,
+      "text_tail": "s Ishaan's daughter.\nMeera is Ishaan's daughter and Ishaan is Harini's father, so Meera is Harini's father's daughter, i.e. Harini's niece.\nTherefore Meera is Harini's niece. (Meera is stated to be female.)\nANSWER: niece",
+      "question": "Read the following facts about a family. Isha is the mother of Meera. Isha is the wife of Ishaan. Ishaan is the father of Harini. Meera is female. Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. What is Meera to Harini? Complete the sentence \"Meera is Harini's ____.\" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word."
+    },
+    {
+      "id": "blood-44534b2260b7",
+      "difficulty": 3,
+      "gold": "brother-in-law",
+      "pred_raw": "uncle",
+      "pred_norm": "uncle",
+      "n_tokens": 152,
+      "category": "generation_flip",
+      "side_swap_signal": false,
+      "gen_delta": 1,
+      "gold_side": "unspecified",
+      "pred_side": "unspecified",
+      "has_answer_line": true,
+      "text_tail": " daughter and Diya is Aarav's sister, so Neha is Aarav's sister's daughter, i.e. Aarav's niece.\nVarun is Neha's father and Neha is Aarav's niece, so Varun is Aarav's uncle.\nTherefore Varun is Aarav's uncle.\nANSWER: uncle",
+      "question": "Read the following facts about a family. Yash is the father of Aarav. Yash is Ananya's father. Neha is Varun's daughter. Yash is Diya's father. Diya is Neha's mother. Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. Which relation does Varun bear to Aarav? Complete the sentence \"Varun is Aarav's ____.\" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word."
+    },
+    {
+      "id": "blood-8559cc006baa",
+      "difficulty": 2,
+      "gold": "grandson",
+      "pred_raw": "son",
+      "pred_norm": "son",
+      "n_tokens": 95,
+      "category": "generation_flip",
+      "side_swap_signal": false,
+      "gen_delta": 1,
+      "gold_side": "unspecified",
+      "pred_side": "unspecified",
+      "has_answer_line": true,
+      "text_tail": "Fatima's son and Fatima is Aditya's daughter, so Varun is Aditya's son.\nYash is Varun's brother and Varun is Aditya's son, so Yash is Aditya's son.\nTherefore Yash is Aditya's son. (Yash is stated to be male.)\nANSWER: son",
+      "question": "Consider these statements about the members of a joint family. Varun is the brother of Yash. Fatima is the mother of Varun. Aditya is the father of Fatima. Yash is male. Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. What is Yash to Aditya? Complete the sentence \"Yash is Aditya's ____.\" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word."
+    },
+    {
+      "id": "blood-df9178790685",
+      "difficulty": 2,
+      "gold": "aunt",
+      "pred_raw": "mother-in-law",
+      "pred_norm": "mother-in-law",
+      "n_tokens": 108,
+      "category": "maternal_paternal_or_spouse_side_swap",
+      "side_swap_signal": true,
+      "gen_delta": 0,
+      "gold_side": "maternal",
+      "pred_side": "unspecified",
+      "has_answer_line": true,
+      "text_tail": "other, so Ishaan is Suresh's father.\nDivya is Ishaan's wife and Ishaan is Suresh's father, so Divya is Suresh's father's wife, i.e. Suresh's mother-in-law.\nTherefore Divya is Suresh's mother-in-law.\nANSWER: mother-in-law",
+      "question": "Consider these statements about the members of a joint family. Divya is the wife of Ishaan. Ishaan is the brother of Zoya. Zoya is the mother of Suresh. Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. What is Divya to Suresh? Complete the sentence \"Divya is Suresh's ____.\" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word."
+    },
+    {
+      "id": "blood-9afdbb045023",
+      "difficulty": 3,
+      "gold": "cousin",
+      "pred_raw": "nephew",
+      "pred_norm": "nephew",
+      "n_tokens": 129,
+      "category": "generation_flip",
+      "side_swap_signal": false,
+      "gen_delta": -1,
+      "gold_side": "paternal",
+      "pred_side": "unspecified",
+      "has_answer_line": true,
+      "text_tail": " Ananya's father, so Kabir is Ananya's brother.\nSiddharth is Kabir's son and Kabir is Ananya's brother, so Siddharth is Ananya's brother's son, i.e. Ananya's nephew.\nTherefore Siddharth is Ananya's nephew.\nANSWER: nephew",
+      "question": "Read the following facts about a family. Siddharth is the son of Kabir. Kabir is the son of Ishaan. Farhan is the father of Ananya. Ishaan is Farhan's father. Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. How is Siddharth related to Ananya? Complete the sentence \"Siddharth is Ananya's ____.\" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word."
+    },
+    {
+      "id": "blood-27cba5d27f6f",
+      "difficulty": 3,
+      "gold": "nephew",
+      "pred_raw": "brother",
+      "pred_norm": "brother",
+      "n_tokens": 159,
+      "category": "generation_flip",
+      "side_swap_signal": false,
+      "gen_delta": 1,
+      "gold_side": "unspecified",
+      "pred_side": "unspecified",
+      "has_answer_line": true,
+      "text_tail": "i's sister, so Manav is Tanvi's brother-in-law.\nAditya is Manav's son and Manav is Tanvi's brother-in-law, so Aditya is Tanvi's brother.\nTherefore Aditya is Tanvi's brother. (Aditya is stated to be male.)\nANSWER: brother",
+      "question": "Aarav is Tanvi's father. Manav is the father of Aditya. Varun is the brother of Lakshmi. Lakshmi is the daughter of Aarav. Aditya is male. Manav is Lakshmi's husband. Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. Which relation does Aditya bear to Tanvi? Complete the sentence \"Aditya is Tanvi's ____.\" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+ "gpus": [
+  "NVIDIA GeForce RTX 5080"
+ ],
+ "wall_seconds": 1924,
+ "gpu_hours": 0.534,
+ "global_steps": 500,
+ "weight_sha256": {
+  "adapter\\adapter_model.safetensors": "cd1b31933c1f13f193792b87c652cb8322e6ab1942efd6730d95ddaacbbb8803"
+ },
+ "train_loss": 0.15782353699207305
+}

@@ -1,0 +1,146 @@
+{
+  "runs": [
+    {
+      "name": "out_zs",
+      "out_dir": "out_zs",
+      "labels": "dev200.jsonl",
+      "adapter": null,
+      "n_params": 1720574976,
+      "n_puzzles": 200,
+      "objective": 0.476,
+      "families": {
+        "arith": {
+          "correct": 89,
+          "total": 125,
+          "acc": 0.712
+        },
+        "blood": {
+          "correct": 18,
+          "total": 75,
+          "acc": 0.24
+        }
+      },
+      "empty_answers": 4,
+      "mean_generated_tokens": 155.08,
+      "wall_seconds": 480.0,
+      "projected_1000_minutes": 40.0,
+      "gpu": "NVIDIA GeForce RTX 5080",
+      "torch": "2.11.0+cu128",
+      "transformers": "5.27.1"
+    },
+    {
+      "name": "out_sft",
+      "out_dir": "out_sft",
+      "labels": "dev200.jsonl",
+      "adapter": null,
+      "n_params": 1720574976,
+      "n_puzzles": 200,
+      "objective": 0.476,
+      "families": {
+        "arith": {
+          "correct": 89,
+          "total": 125,
+          "acc": 0.712
+        },
+        "blood": {
+          "correct": 18,
+          "total": 75,
+          "acc": 0.24
+        }
+      },
+      "empty_answers": 4,
+      "mean_generated_tokens": 155.08,
+      "wall_seconds": 528.2,
+      "projected_1000_minutes": 44.0,
+      "gpu": "NVIDIA GeForce RTX 5080",
+      "torch": "2.11.0+cu128",
+      "transformers": "5.27.1"
+    },
+    {
+      "name": "out_sft_v2",
+      "out_dir": "out_sft_v2",
+      "labels": "dev200.jsonl",
+      "adapter": "weights\\adapter",
+      "n_params": 1720574976,
+      "n_puzzles": 200,
+      "objective": 0.8293,
+      "families": {
+        "arith": {
+          "correct": 99,
+          "total": 125,
+          "acc": 0.792
+        },
+        "blood": {
+          "correct": 65,
+          "total": 75,
+          "acc": 0.8667
+        }
+      },
+      "empty_answers": 0,
+      "mean_generated_tokens": 103.18,
+      "wall_seconds": 47.2,
+      "projected_1000_minutes": 3.9,
+      "gpu": "NVIDIA GeForce RTX 5080",
+      "torch": "2.11.0+cu128",
+      "transformers": "5.27.1"
+    },
+    {
+      "name": "out_sft_v2_dev1000",
+      "out_dir": "out_sft_v2_dev",
+      "labels": "data/dev.jsonl",
+      "adapter": "weights\\adapter",
+      "n_params": 1720574976,
+      "n_puzzles": 1000,
+      "objective": 0.531,
+      "families": {
+        "arith": {
+          "correct": 99,
+          "total": 125,
+          "acc": 0.792
+        },
+        "blood": {
+          "correct": 108,
+          "total": 125,
+          "acc": 0.864
+        },
+        "calendar": {
+          "correct": 47,
+          "total": 125,
+          "acc": 0.376
+        },
+        "coding": {
+          "correct": 40,
+          "total": 125,
+          "acc": 0.32
+        },
+        "direction": {
+          "correct": 80,
+          "total": 125,
+          "acc": 0.64
+        },
+        "scheduling": {
+          "correct": 43,
+          "total": 125,
+          "acc": 0.344
+        },
+        "seating": {
+          "correct": 36,
+          "total": 125,
+          "acc": 0.288
+        },
+        "series": {
+          "correct": 78,
+          "total": 125,
+          "acc": 0.624
+        }
+      },
+      "empty_answers": 21,
+      "mean_generated_tokens": 174.09,
+      "wall_seconds": 1780.2,
+      "projected_1000_minutes": 29.7,
+      "gpu": "NVIDIA GeForce RTX 5080",
+      "torch": "2.11.0+cu128",
+      "transformers": "5.27.1"
+    }
+  ]
+}

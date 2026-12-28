@@ -147,7 +147,7 @@ def run_shard(k, tok, model, rows, order, answers, gens, t0):
 
 def solve(input_path, output_path=OUTPUT):
     t0 = time.time()
-    rows = [json.loads(l) for l in open(input_path) if l.strip()]
+    rows = [json.loads(l) for l in open(input_path, encoding="utf-8-sig") if l.strip()]
     n_gpu = torch.cuda.device_count()
     reps = REPLICAS or max(1, n_gpu)
     models = [load_model(k % n_gpu) for k in range(reps)]  # own tokenizer per replica (thread safety)
@@ -158,13 +158,13 @@ def solve(input_path, output_path=OUTPUT):
         futs = [ex.submit(run_shard, k, *models[k], rows, order[k::reps], answers, gens, t0) for k in range(reps)]
         n_tok = sum(f.result() for f in futs)
     os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)
-    with open(output_path, "w", newline="") as f:
+    with open(output_path, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["id", "answer"])
         for r in rows:
             w.writerow([r["id"], answers.get(r["id"], "")])
     # One line per generation call: {id, sample, n_tokens, text}. Several samples per puzzle (voting) -> sample 0, 1, ...
-    with open(os.path.join(os.path.dirname(os.path.abspath(output_path)), "generations.jsonl"), "w") as f:
+    with open(os.path.join(os.path.dirname(os.path.abspath(output_path)), "generations.jsonl"), "w", encoding="utf-8") as f:
         for r in rows:
             if r["id"] in gens:
                 f.write(json.dumps(gens[r["id"]], ensure_ascii=False) + "\n")
@@ -174,7 +174,7 @@ def solve(input_path, output_path=OUTPUT):
             "gpus": [torch.cuda.get_device_name(k) for k in range(n_gpu)],
             "torch": torch.__version__, "transformers": transformers.__version__, "python": platform.python_version(),
             "wall_seconds": round(time.time() - t0, 1)}
-    with open(os.path.join(os.path.dirname(os.path.abspath(output_path)), "run_info.json"), "w") as f:
+    with open(os.path.join(os.path.dirname(os.path.abspath(output_path)), "run_info.json"), "w", encoding="utf-8") as f:
         json.dump(info, f, indent=1)
     print(f"parameters: {info['n_params']:,} (limit 2,000,000,000)")
     print(f"wrote {output_path}: {sum(1 for a in answers.values() if a)}/{len(rows)} non-empty answers, "

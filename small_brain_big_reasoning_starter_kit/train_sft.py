@@ -63,8 +63,8 @@ def write_training_logs(out_dir: str, args, trainer, started_at: float, extra: d
                                for k, v in trainer.args.to_dict().items()}
     except Exception:
         pass
-    json.dump(cfg, open(os.path.join(logs, "train_config.json"), "w"), indent=1, default=str)
-    with open(os.path.join(logs, "log_history.jsonl"), "w") as f:
+    json.dump(cfg, open(os.path.join(logs, "train_config.json"), "w", encoding="utf-8"), indent=1, default=str)
+    with open(os.path.join(logs, "log_history.jsonl"), "w", encoding="utf-8") as f:
         for row in trainer.state.log_history:
             f.write(json.dumps(row, default=str) + "\n")
     wall = time.time() - started_at
@@ -75,7 +75,7 @@ def write_training_logs(out_dir: str, args, trainer, started_at: float, extra: d
     summary = {"gpus": [torch.cuda.get_device_name(i) for i in range(n_gpu)], "wall_seconds": round(wall),
                "gpu_hours": round(wall / 3600 * max(1, n_gpu), 3), "global_steps": trainer.state.global_step,
                "weight_sha256": weights, **(extra or {})}
-    json.dump(summary, open(os.path.join(logs, "run_summary.json"), "w"), indent=1, default=str)
+    json.dump(summary, open(os.path.join(logs, "run_summary.json"), "w", encoding="utf-8"), indent=1, default=str)
     return logs
 
 
@@ -111,7 +111,7 @@ def main():
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
 
-    rows = [json.loads(l) for l in open(args.train)]
+    rows = [json.loads(l) for l in open(args.train, encoding="utf-8-sig") if l.strip()]
     random.Random(0).shuffle(rows)
     rows = rows[: args.n]
 
@@ -170,7 +170,7 @@ def main():
     m = dict(model=args.model, n=len(enc), epochs=args.epochs, seconds=secs, train_loss=out.training_loss,
              tokens_per_s=seq_stats["total_tokens"] * args.epochs / secs, seq_stats=seq_stats,
              gpu=torch.cuda.get_device_name(0), dtype=str(dtype))
-    json.dump(m, open(os.path.join(args.out, "train_metrics.json"), "w"), indent=1)
+    json.dump(m, open(os.path.join(args.out, "train_metrics.json"), "w", encoding="utf-8"), indent=1)
     print(json.dumps(m, indent=1))
     print("training logs written to", write_training_logs(args.out, args, trainer, t_start, {"train_loss": out.training_loss}))
 
