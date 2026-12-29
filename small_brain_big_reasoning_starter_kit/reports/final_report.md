@@ -151,7 +151,30 @@ To probe generalization beyond `data/dev.jsonl`, we ran 4 hand-written unseen pr
 
 ---
 
-## 5. Reproducibility, Compliance & Integrity Hashes
+## 5. Post-Freeze Hardening & 2,000-Puzzle Dress Rehearsal
+
+- **Hardened `solve.py` (commit `adf72e8`):** Added an `if __name__ == "__main__":` import guard, CLI/env/auto-discovery flags (`--input`, `--output` / `--output-dir`, `--base-model`, `--adapter-dir`, `--no-adapter`), a universal `.jsonl` / `.json` / `.csv` schema loader (`PROMPT_KEYS` / `ID_KEYS` with `row_NNNNN` fallback), metadata preservation in `generations.jsonl`, and NaN/newline/64-char/1,024-token output guards. Adapter weights (`weights/adapter/adapter_model.safetensors`, SHA-256 `2c7687aef956f1a11cd56e67cdf312fd369bdff81eeaefbb05303bd87714569c`) and all backups were left completely unchanged.
+
+### Benchmark & Dress-Rehearsal Comparison (`grpo_v6`)
+
+| Benchmark | Puzzles | `seen` (0.3) | `harder` (0.3) | `unseen` (0.4) | Pooled | **Combined `S`** |
+|---|---:|---:|---:|---:|---:|---:|
+| **Official 1,480-puzzle benchmark (primary)** | 1,480 | `0.6510` (65.10%) | `0.3833` (38.33%) | `0.6087` (60.87%) | — | **`0.5406` (54.06%)** |
+| **2,000-puzzle zero-leakage rehearsal** (seed `20261229`) | 2,000 | `394/600` (65.67%) | `210/600` (35.00%) | `485/800` (60.62% micro / 60.58% macro) | `1,089/2,000` (54.45%) | **`0.5266` micro** (`0.5265` macro) |
+
+*Leakage check:* All 2,000 rehearsal prompts (`data/bench_2000.jsonl`, `data/bench_2000_gold.json`) were checked against `55,403` normalized forbidden question keys across existing `data/*.jsonl` and `dev200.jsonl` files (`0` overlap, `0` duplicates).
+
+### Rule & Runtime Compliance (2,000-Puzzle Rehearsal)
+
+- **Validation & schema:** `validate.py` exited `0` (`VALID`, `rows=2000`, `expected=2000`). `0` rows `> 1,024` tokens, `0` answers `> 64` chars or containing newlines.
+- **Wall time & headroom:** **22.82 min** (`1,369.2 s`, incl. `14 s` model load) on local RTX 5080 — **97.18 min margin** under the 120-minute cap (19.0% of budget). Estimated runtime for 2,000 puzzles: ~45–64 min on 1× RTX 4000 Ada and ~57–80 min on 1× T4.
+- **Throughput & tokens:** `305,522` generated tokens total (mean `152.76` tok/puzzle, `223.1` wall tok/s).
+- **Empty / loop / truncation counts:** `48/2,000` empty (`36` loop, `12` trunc@1024; *footnote:* `13` total rows hit `n_tokens == 1024`, including 1 non-empty answer).
+- **Model & precision:** Merged `n_params = 1,720,574,976` (`<= 2,000,000,000`), CUDA inference dtype `torch.float16` (T4 / RTX 4000 Ada / RTX 5080 compatible).
+
+---
+
+## 6. Reproducibility, Compliance & Integrity Hashes
 
 - **Parameter cap (`<= 2,000,000,000`):**
   - Merged inference model (`solve.py`): **`1,720,574,976`** (exact `Qwen/Qwen3-1.7B` unique parameter count; LoRA weights merge cleanly via `PeftModel.merge_and_unload()`).
