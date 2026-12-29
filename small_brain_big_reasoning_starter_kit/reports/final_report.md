@@ -1,19 +1,19 @@
-# Small Brain, Big Reasoning: Balanced Multi-Family LoRA SFT of Qwen3-1.7B
+# Small Brain, Big Reasoning: Balanced SFT + RLVR/GRPO of Qwen3-1.7B
 
 **Innov-AI-tion 2027 · Elan & nVision 2027, IIT Hyderabad · Epoch, IITH**  
-**Repository:** `LuckyOpps/InnovAItion` (code/logs commit `0ee9a35`)  
+**Repository:** `LuckyOpps/InnovAItion` (restore tag `sft_v3-final` at `cf9e302`)  
 **Hardware:** Single NVIDIA GeForce RTX 5080 (16 GB VRAM, Windows, Python 3.12.10, PyTorch `2.11.0+cu128`, `transformers 5.27.1`, `peft 0.22.0`)
 
 ---
 
 ## 1. Executive Summary
 
-We fine-tune `Qwen/Qwen3-1.7B` (`1,720,574,976` merged parameters — strictly under the `2,000,000,000` competition cap) using LoRA supervised fine-tuning (`bfloat16`, rank 32, `lora_alpha=64`) on a curated, deduplicated, zero-dev-leakage mix of `20,000` step-by-step reasoning puzzles (`data/train_v3.jsonl`). Starting from an audited zero-shot baseline of **`0.4760`** on `dev200` (`4` empty answers, `blood` = `0.240`, `arith` = `0.712`), our winning **`sft_v3`** adapter achieves:
+We fine-tune `Qwen/Qwen3-1.7B` (`1,720,574,976` merged parameters — strictly under the `2,000,000,000` competition cap) in two stages: (1) balanced multi-family LoRA SFT (`sft_v3`, rank 32, `20,000` unique zero-leakage puzzles), followed by (2) pure-PyTorch dual-adapter **GRPO / RLVR** (`grpo_v5`) with verifiable exact-match rewards, strict `ANSWER:` format bonus, and anti-loop/truncation penalty on `1,200` fresh RL prompts (`data/train_v5_rl.jsonl`, zero dev and zero `train_v3` overlap). Starting from an audited zero-shot baseline of **`0.4760`** on `dev200` (`4` empty answers, `blood` = `0.240`, `arith` = `0.712`), our promoted **`grpo_v5`** adapter achieves:
 
-- **`dev200` macro objective:** **`0.8520`** (`+0.3760` vs zero-shot, `+0.0227` vs `sft_v2`), `arith`: `108/125` (`0.864`), `blood`: `63/75` (`0.840`), **`0/200` empty answers**, mean `105.0` tokens/puzzle, `validate.py`: **`VALID`**.
-- **Full `data/dev.jsonl` (1,000 puzzles, 8 families):** **`0.6480`** macro objective (**`+0.1170`** over `sft_v2`'s `0.5310`; `+117` puzzles solved), **`8/1,000` empty answers** (down from `21`), mean `168.8` tokens/puzzle, `validate.py`: **`VALID`**.
-- **Actual 1,000-puzzle inference runtime:** **`466.8 s` (`7.8 min`)** on a single RTX 5080 — **`15×` under the 120-minute competition limit** (down from `29.7 min` after fixing batching/OOM behavior in `solve.py`).
-- **Active adapter weight SHA-256** (`weights/adapter/adapter_model.safetensors`): `4b93b4562f839eb934d881774af6e5635095678fb1a3187d21befe35f3469fd2`.
+- **`dev200` macro objective:** **`0.8827`** (`+0.4067` vs zero-shot, **`+0.0307`** vs `sft_v3`), `arith`: `109/125` (`0.872`), `blood`: `67/75` (`0.893`), `1/200` empty, mean `105.8` tok/puzzle, `74.0 s`, `validate.py`: **`VALID`**.
+- **Full `data/dev.jsonl` (1,000 puzzles, 8 families):** **`0.6550`** macro objective (`+0.0070` vs `sft_v3` `0.6480`, **`+0.1240`** vs `sft_v2` `0.5310`), **`blood`: `111/125` (`0.888`)**, **`arith`: `109/125` (`0.872`)**, **`calendar`: `73/125` (`0.584`)**, `16/1,000` empty answers, mean `171.1` tok/puzzle, `validate.py`: **`VALID`**.
+- **Actual 1,000-puzzle inference runtime (`out_final_dev`):** **`652.4 s` (`10.9 min`)** on a single RTX 5080 — **`11×` under the 120-minute competition limit** (official-style command `solve.py --weights-dir weights`).
+- **Active adapter weight SHA-256** (`weights/adapter/adapter_model.safetensors`): `19295ce1da220cc3b74d840cb2acd4805373584759fd5d738efa7b5fcfcda2bb` (prior `sft_v3` backed up at `runs/adapter_backups/sft_v3_adapter/`, SHA-256 `4b93b456...`).
 
 ---
 
@@ -82,33 +82,50 @@ All datasets enforce exact normalized-question deduplication and asserted zero o
 
 \* Unadapted run (`"adapter": null`), byte-identical to `out_zs`. Note: `data/dev_unlabeled.jsonl` (`u00000`–`u00999`) has zero overlap with `data/dev.jsonl`; a separate `sft_v2` format check on it passed `VALID` (`979/1,000` non-empty, `957 s`).
 
-### 3.4 Full 8-Family Breakdown (`data/dev.jsonl`, 1,000 puzzles)
+### 3.4 Stage-2 RLVR / GRPO (`train_v5_rl.jsonl` & 3-Way Ablation)
 
-| Family | `out_sft_v2_dev` | `out_sft_v3_dev` | Delta | Notes |
-|---|---:|---:|---:|---|
-| `arith` | 99/125 (`0.792`) | **108/125 (`0.864`)** | `+0.072` | d1: `39/43`, d2: `36/41`, d3: `33/41`, `0` empty |
-| `series` | 78/125 (`0.624`) | **108/125 (`0.864`)** | `+0.240` | Largest gain (`+30` puzzles solved), `0` empty |
-| `blood` | **108/125 (`0.864`)** | 101/125 (`0.808`) | `-0.056` | d1: `27/28`, d2: `37/45`, d3: `37/52`, `0` empty |
-| `direction` | 80/125 (`0.640`) | **97/125 (`0.776`)** | `+0.136` | `+17` puzzles solved, `0` empty |
-| `calendar` | 47/125 (`0.376`) | **68/125 (`0.544`)** | `+0.168` | All `4` v2 truncation empties eliminated |
-| `seating` | 36/125 (`0.288`) | **64/125 (`0.512`)** | `+0.224` | `+28` puzzles solved; `1` empty remaining |
-| `coding` | 40/125 (`0.320`) | **60/125 (`0.480`)** | `+0.160` | `+20` puzzles solved; `1` empty remaining |
-| `scheduling` | **43/125 (`0.344`)** | 42/125 (`0.336`) | `-0.008` | Constraint backtracking bottleneck (`6` empty) |
-| **Macro Objective** | `0.5310` | **`0.6480`** | **`+0.1170`** | **`+117` puzzles solved overall** |
+Starting from the frozen `sft_v3` adapter, we implemented a self-contained pure-PyTorch dual-adapter GRPO trainer (`scripts/train_grpo_v4.py`): `"default"` holds trainable fp32 LoRA weights, while `"ref"` holds a frozen copy of `sft_v3` (+139 MB VRAM) for exact Schulman k3 KL regularization (`beta=0.02`). Verifiable reward is `+1.0` exact match (`evaluate.normalize_answer`), `+0.1` strict single-line `ANSWER:` format bonus, and `-bad_penalty` for empty, looped (`>=4` repeated lines), or truncated completions. Zero-variance groups are skipped.
+
+**RL prompt set disclosure (`data/train_v5_rl.jsonl`, seed `505`):** `1,200` unique prompts with **asserted `0` overlap against `data/dev.jsonl`, `dev200.jsonl`, `data/dev_unlabeled.jsonl`, AND `data/train_v3.jsonl`** (`1,080` unused `train.jsonl` rows shifted toward d1–d2 for `scheduling` [116/115/29] and `seating` [116/116/28] + `coding: 200`, `calendar: 180`, `series: 50`, `direction: 50`, `blood: 40`, `arith: 40`; plus `80` synthetic nested `"the X of the Y of my Z's W"` `blood` prompts and `40` exact pipe/work-rate/fraction `arith` prompts).
+
+| Setting / Curve | `grpo_v4` (`data/train_v4_rl.jsonl`) | **`grpo_v5` (`data/train_v5_rl.jsonl`, promoted)** |
+|---|---|---|
+| Prompts / rollouts | `320` / `1,280` (`G=4`, `temp=0.85`) | `480` / `2,880` (`G=6`, `temp=1.0`) |
+| `lr` / `beta` / `bad_penalty` | `5e-6` / `0.02` / `-0.5` | `1e-5` / `0.02` / `-1.0` |
+| Informative groups / skipped | `130` (`40.6%`) / `190` | **`263` (`54.8%`)** / `217` |
+| Optimizer steps / wall time | `33` / `2,054.6 s` (`34.2 min`) | **`132`** / `4,458.2 s` (`74.3 min`) |
+| Reward curve (`start → peak → end`) | `+0.675 → +0.603 → +0.600` | **`+0.542 → +0.690 → +0.647`** |
+| Exact rate (`start → peak → end`) | `0.575 → 0.448 → 0.509` | **`0.467 → 0.597 → 0.554`** |
+| KL curve (`ref` = frozen `sft_v3`) | `0.0002 → 0.0004` | **`0.0002 → 0.0043`** (`10.8×` stronger, bounded) |
+| Final `fmt` / `empty` / `trunc` | `0.983` / `0.014` / `0.014` | **`0.991` / `0.006` / `0.006`** |
+
+### 3.5 Full 8-Family Breakdown (`data/dev.jsonl`, 1,000 puzzles)
+
+| Family | `sft_v2` | `sft_v3` | `grpo_v4` | **`grpo_v5` (promoted)** | `v5 - v3` |
+|---|---:|---:|---:|---:|---:|
+| `arith` | 99/125 (`0.792`) | 108/125 (`0.864`) | 108/125 (`0.864`) | **109/125 (`0.872`)** | `+0.008` |
+| `blood` | 108/125 (`0.864`) | 101/125 (`0.808`) | 104/125 (`0.832`) | **111/125 (`0.888`)** | **`+0.080`** |
+| `calendar` | 47/125 (`0.376`) | 68/125 (`0.544`) | 69/125 (`0.552`) | **73/125 (`0.584`)** | **`+0.040`** |
+| `coding` | 40/125 (`0.320`) | 60/125 (`0.480`) | 60/125 (`0.480`) | **61/125 (`0.488`)** | `+0.008` |
+| `direction` | 80/125 (`0.640`) | 97/125 (`0.776`) | 97/125 (`0.776`) | **97/125 (`0.776`)** | `0.000` |
+| `scheduling` | 43/125 (`0.344`) | 42/125 (`0.336`) | **45/125 (`0.360`)** | 39/125 (`0.312`) | `-0.024` |
+| `seating` | 36/125 (`0.288`) | **64/125 (`0.512`)** | 59/125 (`0.472`) | 59/125 (`0.472`) | `-0.040` |
+| `series` | 78/125 (`0.624`) | **108/125 (`0.864`)** | 106/125 (`0.848`) | 106/125 (`0.848`) | `-0.016` |
+| **Macro Objective** | `0.5310` | `0.6480` | `0.6480` | **`0.6550`** | **`+0.0070`** |
+| **`dev200` Objective** | `0.8293` | `0.8520` | `0.8587` | **`0.8827`** | **`+0.0307`** |
+| **Empty (`dev.jsonl`)** | `21` | **`8`** | `16` | `16` | `+8` |
+| **Wall time (`1,000`)** | `29.7 min` | **`7.8 min`** | `9.9 min` | **`10.9 min`** (`out_final_dev`) | `+3.1 min` |
 
 ---
 
 ## 4. Error Analysis & Limitations
 
-Across the full progression, short-circuiting and truncation errors collapsed:
-
-- **Short responses eliminated (`<=30` tokens):** Zero-shot failed `38/75` `dev200` `blood` puzzles in `<=30` tokens (e.g., outputting a naked guess with no reasoning chain). Both `sft_v2` and `sft_v3` achieved **`0/1,000`** responses `<=30` tokens across all 8 families.
-- **Truncation & empty answers:** On `dev200`, empty answers dropped `4 → 0` (`100%` eliminated). On full `data/dev.jsonl`, `truncation_cap_1024` dropped **`8 → 1`** (`87.5%` reduction), and total empty answers dropped **`21 → 8`** (`62%` reduction).
-- **Remaining `8` empty answers (`out_sft_v3_dev`):** `6` in `scheduling` (`loop_stopped` cycling over partial day assignments, 4 of which actually contain the gold answer inside the reasoning trace), `1` in `seating` (`loop_stopped` on a seat contradiction), and `1` in `coding` (`truncation_cap_1024` repeating `"26-3=23? No,"`). Zero empty answers occur in `arith`, `blood`, `calendar`, `direction`, or `series`.
-- **Two primary remaining limitations:**
-  1. **`scheduling` plateau (`0.336`):** 5-entity, 3-attribute constraint-satisfaction puzzles require backtracking when forward clue propagation stalls. A 1.7B greedy decoder rarely recovers from an early wrong branch and triggers `LoopStop` after 4 repeated lines. Larger multi-clue scratchpads or rejection-sampled search traces would be the main lever for future work.
-  2. **Mild `blood` trade-off (`0.864 → 0.808`):** Relative share of `blood` dropped from `42.0%` (`v2`) to `17.2%` (`v3`) to fund the 6 weaker families. The `24` remaining errors are concentrated in difficulty 3 (`15/24`), led by `generation_flip` (`17`), `inlaw_vs_blood_swap` (`3`), `inverse_direction_swap` (`2`), `collateral_vs_direct` (`1`), and `invalid_vocab_or_format` (`1`, predicting `"sibling"`). Maternal/paternal side swaps and truncations are both **`0/125`**.
-  3. **Unseen-family generalization:** The hidden-test objective weights `seen^0.3 × harder^0.3 × unseen^0.4`. Balancing all 8 families with weight decay (`0.01`) mitigates single-family collapse, though zero-shot fallback / broader instruction diversity remains untested on true unseen families.
+- **`blood` & `calendar` RLVR wins (`grpo_v5`):**
+  - `blood` surged from `101/125 (0.808)` → **`111/125 (0.888)`** (`d1: 27/28`, `d2: 42/45 = 0.933`, `d3: 42/52 = 0.808`). Total errors fell `24 → 14`: `generation_flip: 17 → 11`, `inlaw_vs_blood_swap: 3 → 1`, `inverse_direction_swap: 2 → 0`, `collateral_vs_direct: 1 → 0`, `side_swap: 0`.
+  - `calendar` climbed `68/125 (0.544)` → **`73/125 (0.584)`** (`+5` puzzles), `arith` reached **`109/125 (0.872)`** (`d3: 34/41 = 0.829`), and `coding` reached **`61/125 (0.488)`**.
+- **Trade-offs in `scheduling`, `seating`, and `series`:**
+  - `scheduling` (`39/125 = 0.312`, `-3` vs `sft_v3`), `seating` (`59/125 = 0.472`, `-5`), and `series` (`106/125 = 0.848`, `-2`) dipped mildly under RL exploration; empty answers rose from `8` (`sft_v3`: `7` loop / `1` trunc) to `16` (`grpo_v5`: `12` loop / `4` trunc — `scheduling: 8, coding: 3, blood: 2, calendar: 1, seating: 1, series: 1`). Because empty answers simply count as wrong in the official scorer, `grpo_v5` strictly dominates on objective (`0.6550` vs `0.6480` on `dev.jsonl`, `0.8827` vs `0.8520` on `dev200`) and remains comfortably within the runtime cap (`10.9 min` vs `120 min`).
+- **Short responses eliminated:** Zero-shot failed `38/75` `dev200` `blood` puzzles in `<=30` tokens; SFT+GRPO keeps concise step-by-step CoT across all families (`mean 171.1` tok/puzzle).
 
 ### Out-of-Distribution Smoke Test & Limitations
 
@@ -118,7 +135,7 @@ To probe generalization beyond `data/dev.jsonl`, we ran 4 hand-written unseen pr
 - **`unseen-arith-1`** (*Pipe A 12h, Pipe B 36h, 6h together then Pipe A closed*, expected `18`): `sft_v3` answered `114` (`118` tok) by inverting `(1/3) / (1/36)` into `3 * 36 = 108` — a concise-SFT over-compression tradeoff vs base zero-shot's correct `18` (`306` tok).
 - **`unseen-series-1`** (`97` in `80` tok vs `225` tok) and **`unseen-sched-1`** (`Wednesday` in `72` tok vs `178` tok): both stayed accurate and `2.5×–2.8×` shorter with `sft_v3`.
 
-`sft_v3` remains locked as the promoted submission adapter (`weights/adapter/`, SHA-256 `4b93b4562f839eb934d881774af6e5635095678fb1a3187d21befe35f3469fd2`) with full compliance verified: **`1,720,574,976`** merged parameters (`< 2,000,000,000`), **`7.8 min`** actual 1,000-puzzle runtime (`< 120 min`), **`0.6480`** on full `data/dev.jsonl`, and `validate.py` passing **`VALID`**.
+`grpo_v5` is promoted as the active submission adapter (`weights/adapter/`, SHA-256 `19295ce1da220cc3b74d840cb2acd4805373584759fd5d738efa7b5fcfcda2bb`), with `sft_v3` preserved untouched at `runs/adapter_backups/sft_v3_adapter/` (`4b93b456...`, Git tag `sft_v3-final`). Full compliance verified: **`1,720,574,976`** merged parameters (`< 2,000,000,000`), **`10.9 min`** actual 1,000-puzzle runtime (`< 120 min`), **`0.6550`** on full `data/dev.jsonl` (**`0.8827`** on `dev200`), and `validate.py` passing **`VALID`**.
 
 ---
 
@@ -130,19 +147,18 @@ To probe generalization beyond `data/dev.jsonl`, we ran 4 hand-written unseen pr
   - Unmerged training model (`sft_v2`, rank-16, `alpha=32`): `1,738,007,552` (`17,432,576` trainable, `1.0030%`).
 - **Validation:** `validate.py` reports **`VALID`** for both `out_sft_v3` (`200/200` non-empty, mean `105.0` tok) and `out_sft_v3_dev` (`992/1,000` non-empty, mean `168.8` tok). All answers are single-line strings `<= 64` chars, with `n_tokens <= 1,024` and complete `generations.jsonl` logs.
 - **Inference compliance:** Offline execution only (`solve.py --input ... --output-dir ... --weights-dir weights`), greedy decoding (`do_sample=False`), no external solvers, tools, or network calls.
-- **Key SHA-256 Hashes** (full 58-file manifest in `reports/sha256_manifest.json` / `.md`):
+- **Key SHA-256 Hashes** (full `97`-file manifest in `reports/sha256_manifest.json` / `.md`):
 
 | Artifact | Size (bytes) | SHA-256 |
 |---|---:|---|
 | `weights/base/model-00001-of-00002.safetensors` | 3,441,185,608 | `169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5` |
 | `weights/base/model-00002-of-00002.safetensors` | 622,329,984 | `912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9` |
-| `weights/adapter/adapter_model.safetensors` (`sft_v3`) | 139,512,976 | `4b93b4562f839eb934d881774af6e5635095678fb1a3187d21befe35f3469fd2` |
-| `weights/adapter/adapter_config.json` | 1,242 | `c04a0252c1fd7ff907b98dd1b35501751fb94568f2d2d2ac60ac4955e2ece0e3` |
-| `out_sft_v3/predictions.csv` (`dev200`) | 5,280 | `5bbebecaa3e870447435a8ad6680aef3624fd2c834f3cd9ad7a6588d333d26b4` |
-| `out_sft_v3_dev/predictions.csv` (`dev.jsonl`) | 28,013 | `2319daedee3aa95d006a442a3b1c55f660ebf786eda4c0ad82248399fd233c9b` |
-| `out_sft_v3_dev/generations.jsonl` | 579,139 | `83f5a2cf4f2a93d76660c1a9d096b218710dddf0823d200d9e99b0c1c3e2162e` |
-| `out_sft_v3_dev/run_info.json` | 727 | `0867b5389e29fae3cc44f6b6bf2c722499843236d947400c8bf9319d4a571cd6` |
-| `out_zs/predictions.csv` (baseline ref) | 5,331 | `3aee99d506a48f193ef7a7dad92d2faf4aa44cfc1c254c944978a313569ca6a6` |
-| `runs/sft_v3/logs/run_summary.json` | 290 | `f52f8a42712186da8c1ba5b447b56e03b4057a0a767ba5397ac7f07ef60f410e` |
+| `weights/adapter/adapter_model.safetensors` (`grpo_v5`) | 139,512,976 | `19295ce1da220cc3b74d840cb2acd4805373584759fd5d738efa7b5fcfcda2bb` |
+| `runs/adapter_backups/sft_v3_adapter/adapter_model.safetensors` | 139,512,976 | `4b93b4562f839eb934d881774af6e5635095678fb1a3187d21befe35f3469fd2` |
+| `runs/grpo_v4/adapter/adapter_model.safetensors` | 139,512,976 | `57211c16c5660674ecbbe987d6f93a71a5ed2b0a77e9ec07c43c89717afe2388` |
+| `out_grpo_v5/predictions.csv` (`dev200`, `0.8827`) | 5,309 | `97f016e90fcc17660bc7aa773cbff71e5ebcfe6304d5cf941764e1b9c955ca5c` |
+| `out_final_dev/predictions.csv` (`dev.jsonl`, `0.6550`) | 28,031 | `54e123f386a60e112586df75b2db3c9b387f3c4b079e75a961961b3a11a82995` |
+| `out_final_dev/run_info.json` | 727 | `20023737c5c38eca1cfd28ee9bc3420decbf14d043ed78f322d4e7f13b102ea3` |
+| `out_zs/predictions.csv` (baseline ref, `0.4760`) | 5,331 | `3aee99d506a48f193ef7a7dad92d2faf4aa44cfc1c254c944978a313569ca6a6` |
 
 - **Training log provenance:** Complete training config, step-by-step `log_history.jsonl`, `run_summary.json`, and raw stdout/stderr logs are committed under `runs/sft_v3/logs/` (and `runs/sft_v2/logs/`). The prior `sft_v2` adapter is backed up locally at `runs/adapter_backups/sft_v2_adapter/` (`cd1b3193...`).

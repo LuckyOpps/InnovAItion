@@ -201,11 +201,14 @@ _ap = argparse.ArgumentParser()
 _ap.add_argument("--input")
 _ap.add_argument("--output-dir")
 _ap.add_argument("--weights-dir")
+_ap.add_argument("--adapter-dir")
 _args, _ = _ap.parse_known_args()  # parse_known_args: also works inside Jupyter
 if _args.weights_dir:
     BASE_MODEL = os.path.join(_args.weights_dir, "base")
     _ad = os.path.join(_args.weights_dir, "adapter")
     ADAPTER = _ad if os.path.isdir(_ad) else None
+if _args.adapter_dir:
+    ADAPTER = _args.adapter_dir if os.path.isdir(_args.adapter_dir) else None
 if _args.output_dir:
     OUTPUT = os.path.join(_args.output_dir, "predictions.csv")
 INPUT = _args.input or os.environ.get("SOLVE_INPUT") or find_input()

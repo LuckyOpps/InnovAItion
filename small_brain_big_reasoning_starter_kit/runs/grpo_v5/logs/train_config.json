@@ -1,0 +1,31 @@
+{
+  "command": "scripts/train_grpo_v4.py --base weights/base --init-adapter runs/adapter_backups/sft_v3_adapter --prompts data/train_v5_rl.jsonl --out runs/grpo_v5 --num-generations 6 --prompt-batch 1 --grad-accum-prompts 2 --max-prompts 480 --max-completion-len 640 --temperature 1.0 --top-p 0.95 --lr 1e-5 --beta 0.02 --bad-penalty 1.0 --seed 505 --log-every 15",
+  "args": {
+    "base": "weights/base",
+    "init_adapter": "runs/adapter_backups/sft_v3_adapter",
+    "prompts": "data/train_v5_rl.jsonl",
+    "out": "runs/grpo_v5",
+    "num_generations": 6,
+    "prompt_batch": 1,
+    "grad_accum_prompts": 2,
+    "max_prompts": 480,
+    "max_completion_len": 640,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "lr": 1e-05,
+    "beta": 0.02,
+    "bad_penalty": 1.0,
+    "weight_decay": 0.01,
+    "max_grad_norm": 0.5,
+    "seed": 505,
+    "log_every": 15
+  },
+  "versions": {
+    "python": "3.12.10",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.27.1",
+    "peft": "0.22.0"
+  },
+  "init_adapter_sha256": "4b93b4562f839eb934d881774af6e5635095678fb1a3187d21befe35f3469fd2",
+  "est_steps": 180
+}

@@ -66,7 +66,11 @@ def main():
     add_pattern("weights/base/model.safetensors.index.json", "base_model_config")
     # Dataset & scripts
     add_pattern("data/train_v2.jsonl", "dataset_v2")
-    add_pattern("reports/train_v2_mix_report.json", "report")
+    add_pattern("data/train_v3.jsonl", "dataset_v3")
+    add_pattern("data/train_v4_rl.jsonl", "dataset_v4_rl")
+    add_pattern("data/train_v5_rl.jsonl", "dataset_v5_rl")
+    add_pattern("reports/train_v*_mix_report.json", "report")
+    add_pattern("reports/train_v*_rl_report.json", "report")
     add_pattern("reports/error_analysis_*.json", "report")
     add_pattern("reports/ablation_table.json", "report")
 

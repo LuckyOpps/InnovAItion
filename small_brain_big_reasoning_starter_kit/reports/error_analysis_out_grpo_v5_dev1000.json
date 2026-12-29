@@ -1,0 +1,537 @@
+{
+  "label": "out_grpo_v5_dev1000",
+  "objective": 0.655,
+  "split_acc": {
+    "all": 0.655
+  },
+  "family_summary": {
+    "all:arith": {
+      "correct": 109,
+      "total": 125,
+      "acc": 0.872
+    },
+    "all:blood": {
+      "correct": 111,
+      "total": 125,
+      "acc": 0.888
+    },
+    "all:calendar": {
+      "correct": 73,
+      "total": 125,
+      "acc": 0.584
+    },
+    "all:coding": {
+      "correct": 61,
+      "total": 125,
+      "acc": 0.488
+    },
+    "all:direction": {
+      "correct": 97,
+      "total": 125,
+      "acc": 0.776
+    },
+    "all:scheduling": {
+      "correct": 39,
+      "total": 125,
+      "acc": 0.312
+    },
+    "all:seating": {
+      "correct": 59,
+      "total": 125,
+      "acc": 0.472
+    },
+    "all:series": {
+      "correct": 106,
+      "total": 125,
+      "acc": 0.848
+    }
+  },
+  "n_total": 1000,
+  "n_empty_answers": 16,
+  "empty_answers": [
+    {
+      "id": "blood-77b7d97221a4",
+      "family": "blood",
+      "difficulty": 3,
+      "gold": "aunt",
+      "n_tokens": 384,
+      "max_line_repeat": 4,
+      "cause": "loop_stopped",
+      "has_answer_keyword": false,
+      "has_gold_in_text": false,
+      "text_tail": "arsh's wife, so Zoya is Harsh's wife's granddaughter, i.e. Harsh's daughter.\nZoya is Harsh's daughter and Harsh is Dev's son, so Zoya is Dev's son's daughter, i.e. Dev's granddaughter.\nZoya is Dev's granddaughter and Dev is Harsh's wife, so Zoya is Harsh's wife's granddaughter, i"
+    },
+    {
+      "id": "blood-456a127a58f7",
+      "family": "blood",
+      "difficulty": 3,
+      "gold": "uncle",
+      "n_tokens": 352,
+      "max_line_repeat": 4,
+      "cause": "loop_stopped",
+      "has_answer_keyword": false,
+      "has_gold_in_text": false,
+      "text_tail": "v's father.\nIshaan is Pranav's father and Pranav is Lakshmi's sibling, so Ishaan is Lakshmi's father.\nIshaan is Lakshmi's father and Lakshmi is Pranav's sibling, so Ishaan is Pranav's father.\nIshaan is Pranav's father and Pranav is Lakshmi's sibling, so Ishaan is Lakshmi's father"
+    },
+    {
+      "id": "calendar-44e1103ce140",
+      "family": "calendar",
+      "difficulty": 3,
+      "gold": "2016",
+      "n_tokens": 1024,
+      "max_line_repeat": 1,
+      "cause": "truncation_cap_1024",
+      "has_answer_keyword": false,
+      "has_gold_in_text": true,
+      "text_tail": " ordinary year, so 1 odd day -> total 21.\n2044 is a leap year, so 2 odd days -> total 23.\n2045 is an ordinary year, so 1 odd day -> total 24.\n2046 is an ordinary year, so 1 odd day -> total 25.\n2047 is an ordinary year, so 1 odd day -> total 26.\n2048 is a leap year, so 2 odd days"
+    },
+    {
+      "id": "coding-60f8964ed054",
+      "family": "coding",
+      "difficulty": 3,
+      "gold": "SINGER",
+      "n_tokens": 1024,
+      "max_line_repeat": 4,
+      "cause": "truncation_cap_1024",
+      "has_answer_keyword": false,
+      "has_gold_in_text": false,
+      "text_tail": ".\n28, 2, 22, 22, 21.\n28+26=54, 2+26=28, 22+26=48, 22+26=48, 21+26=47.\n54, 28, 48, 48, 47.\n54-26=28, 28-26=2, 48-26=22, 48-26=22, 47-26=21.\n28, 2, 22, 22, 21.\n28+26=54, 2+26=28, 22+26=48, 22+26=48, 21+26=47.\n54, 28, 48, 48, 47.\n54-26=28, 28-26=2, 48-26=22, 48-26=22, 47-26=21.\n28, "
+    },
+    {
+      "id": "coding-3c7f6c710c26",
+      "family": "coding",
+      "difficulty": 1,
+      "gold": "13-16-21-22-20",
+      "n_tokens": 992,
+      "max_line_repeat": 4,
+      "cause": "loop_stopped",
+      "has_answer_keyword": false,
+      "has_gold_in_text": false,
+      "text_tail": "ct 1, then write the result (1-26 as alphabet).\nT: 11, U: 21, R: 18, T: 11, L: 12, E: 5.\nThis gives 11-21-18-11-12-5, which does not match the given code.\nTry the other way: take the value of the letter (A=1, ..., Z=26), subtract 1, then write the result (1-26 as alphabet).\nT: 11"
+    },
+    {
+      "id": "coding-76d1b51cd843",
+      "family": "coding",
+      "difficulty": 3,
+      "gold": "DOOR",
+      "n_tokens": 1024,
+      "max_line_repeat": 1,
+      "cause": "truncation_cap_1024",
+      "has_answer_keyword": false,
+      "has_gold_in_text": false,
+      "text_tail": "2-20-19-19 = 22-20-19-19 = 22-20-19-19 = 22-20-19-19 = 22-20-19-19 = 22-20-19-19 = 22-20-19-19 = 22-20-19-19 = 22-20-19-19 = 22-20-19-19 = 22-20-19-19 = 22-20-19-19 = 22-20-19-19 = 22-20-19-19 = 22-20-19-19 = 22-20-19-19 = 22-20-19-19 = 22-20-19-19 = 22-20-19-19 = 22-20-19-19 = 2"
+    },
+    {
+      "id": "scheduling-1b3d74e5d222",
+      "family": "scheduling",
+      "difficulty": 3,
+      "gold": "Ishaan",
+      "n_tokens": 512,
+      "max_line_repeat": 4,
+      "cause": "loop_stopped",
+      "has_answer_keyword": false,
+      "has_gold_in_text": false,
+      "text_tail": "hi is on Wednesday, so by clue 11, the exam in Delhi is on Wednesday.\n- The Civics exam is on Wednesday and the exam in Delhi is on Wednesday, so by clue 11, the exam in Delhi is on Wednesday.\n- The Civics exam is on Wednesday and the exam in Delhi is on Wednesday, so by clue 11,"
+    },
+    {
+      "id": "scheduling-fbbcd9438605",
+      "family": "scheduling",
+      "difficulty": 3,
+      "gold": "Ishaan",
+      "n_tokens": 1024,
+      "max_line_repeat": 2,
+      "cause": "truncation_cap_1024",
+      "has_answer_keyword": false,
+      "has_gold_in_text": true,
+      "text_tail": "ust be on Wednesday or Thursday.\n- The Analyst interview can only be on Wednesday or Thursday and the interview in Hyderabad can only be on Thursday or Friday, so by clue 7, the interview in Hyderabad must be on Friday or Thursday.\n- The Analyst interview can only be on Wednesday"
+    },
+    {
+      "id": "scheduling-4ad8ea39e053",
+      "family": "scheduling",
+      "difficulty": 3,
+      "gold": "Fatima",
+      "n_tokens": 512,
+      "max_line_repeat": 4,
+      "cause": "loop_stopped",
+      "has_answer_keyword": false,
+      "has_gold_in_text": true,
+      "text_tail": "w is Wednesday.\n- The only day left for the exam in Kochi is Tuesday.\n- The only day left for the exam in Nagpur is Thursday.\n- The only day left for the exam in Pune is Monday.\n- The only day left for the exam in Lucknow is Wednesday.\n- The only day left for the exam in Kochi is"
+    },
+    {
+      "id": "scheduling-a20fded39eb1",
+      "family": "scheduling",
+      "difficulty": 2,
+      "gold": "Friday",
+      "n_tokens": 672,
+      "max_line_repeat": 4,
+      "cause": "loop_stopped",
+      "has_answer_keyword": false,
+      "has_gold_in_text": true,
+      "text_tail": " must be on Wednesday or Thursday.\n- The Swimming class can only be on Wednesday or Thursday and Leela's class can only be on Wednesday or Thursday, so by clue 2, Leela's class must be on Wednesday or Thursday.\n- The Swimming class can only be on Wednesday or Thursday and Leela's"
+    },
+    {
+      "id": "scheduling-945e0c4d38a9",
+      "family": "scheduling",
+      "difficulty": 3,
+      "gold": "Dev",
+      "n_tokens": 416,
+      "max_line_repeat": 4,
+      "cause": "loop_stopped",
+      "has_answer_keyword": false,
+      "has_gold_in_text": true,
+      "text_tail": "only day left for Varun's interview is Monday.\n- The only day left for Meera's interview is Tuesday.\n- The only day left for Dev's interview is Friday.\n- The only day left for Siddharth's interview is Wednesday.\n- The only day left for Meera's interview is Tuesday.\n- The only day"
+    },
+    {
+      "id": "scheduling-f0fda34a613e",
+      "family": "scheduling",
+      "difficulty": 3,
+      "gold": "Pooja",
+      "n_tokens": 704,
+      "max_line_repeat": 4,
+      "cause": "loop_stopped",
+      "has_answer_keyword": false,
+      "has_gold_in_text": false,
+      "text_tail": "r the exam in Mumbai is Thursday.\n- The only day left for the exam in Kolkata is Friday.\n- The only day left for the exam in Bhopal is Monday.\n- The only day left for the exam in Chennai is Wednesday.\n- The only day left for the exam in Mumbai is Thursday.\n- The only day left for"
+    },
+    {
+      "id": "scheduling-4814bef4f74b",
+      "family": "scheduling",
+      "difficulty": 2,
+      "gold": "Rahul",
+      "n_tokens": 480,
+      "max_line_repeat": 4,
+      "cause": "loop_stopped",
+      "has_answer_keyword": false,
+      "has_gold_in_text": true,
+      "text_tail": "left for the Indore meeting is Monday.\n- The only day left for the Lucknow meeting is Friday.\n- The only day left for the Pune meeting is Wednesday.\n- The only day left for the Kochi meeting is Tuesday.\n- The only day left for the Indore meeting is Monday.\n- The only day left for"
+    },
+    {
+      "id": "scheduling-79fe5514a8de",
+      "family": "scheduling",
+      "difficulty": 2,
+      "gold": "Isha",
+      "n_tokens": 448,
+      "max_line_repeat": 4,
+      "cause": "loop_stopped",
+      "has_answer_keyword": false,
+      "has_gold_in_text": true,
+      "text_tail": "Harsh's exam is Friday.\n- The only day left for Isha's exam is Wednesday.\n- The only day left for Riya's exam is Thursday.\n- The only day left for Gauri's exam is Monday.\n- The only day left for Isha's exam is Wednesday.\n- The only day left for Riya's exam is Thursday.\n- The only"
+    },
+    {
+      "id": "seating-35dca016616e",
+      "family": "seating",
+      "difficulty": 1,
+      "gold": "Varun",
+      "n_tokens": 448,
+      "max_line_repeat": 4,
+      "cause": "loop_stopped",
+      "has_answer_keyword": false,
+      "has_gold_in_text": true,
+      "text_tail": "must be in seat 4.\nClue 1: since Sneha is in seat 3, Ishaan must be in seat 6, but seat 6 is already full.\nThis is impossible, so something is wrong. Check your logic.\nClue 3 puts Harsh in seat 1.\nSneha could only use the free seats 2, 3, 4 and 5; seats 2 and 4 would break clue 1"
+    },
+    {
+      "id": "series-0db95a6eac14",
+      "family": "series",
+      "difficulty": 3,
+      "gold": "64",
+      "n_tokens": 608,
+      "max_line_repeat": 4,
+      "cause": "loop_stopped",
+      "has_answer_keyword": false,
+      "has_gold_in_text": false,
+      "text_tail": "which does not match 140.\nRule does not hold.\nTry a different rule: x 2, then + 9, then x 2, then + 9, ....\nCheck on the known terms: 7 x 2 = 14, but the series shows 13; 13 + 9 = 22, 22 x 2 = 44; 26 + 9 = 35, 35 x 2 = 70.\nMissing (5th) term: 32 + 9 = 41.\nCheck the following term"
+    }
+  ],
+  "blood_total": 125,
+  "blood_correct": 111,
+  "blood_errors_total": 14,
+  "blood_by_difficulty": {
+    "1": {
+      "correct": 27,
+      "total": 28,
+      "acc": 0.9643
+    },
+    "2": {
+      "correct": 42,
+      "total": 45,
+      "acc": 0.9333
+    },
+    "3": {
+      "correct": 42,
+      "total": 52,
+      "acc": 0.8077
+    }
+  },
+  "blood_error_categories": {
+    "generation_flip": 11,
+    "format_miss_no_answer_line": 2,
+    "inlaw_vs_blood_swap": 1
+  },
+  "blood_secondary_signals": {
+    "any_generation_delta_nonzero": 11,
+    "any_maternal_paternal_or_spouse_side_swap": 0,
+    "truncated_at_1024": 0
+  },
+  "blood_top_confusions": {
+    "aunt -> <EMPTY>": 1,
+    "son-in-law -> brother-in-law": 1,
+    "sister-in-law -> daughter-in-law": 1,
+    "niece -> sister-in-law": 1,
+    "father -> father-in-law": 1,
+    "brother-in-law -> grandfather": 1,
+    "grandson -> son": 1,
+    "brother -> nephew": 1,
+    "uncle -> <EMPTY>": 1,
+    "son-in-law -> husband": 1,
+    "sister-in-law -> mother": 1,
+    "cousin -> niece": 1,
+    "grandmother -> mother": 1,
+    "daughter-in-law -> husband": 1
+  },
+  "arith_by_difficulty": {
+    "1": {
+      "correct": 39,
+      "total": 43,
+      "acc": 0.907
+    },
+    "2": {
+      "correct": 36,
+      "total": 41,
+      "acc": 0.878
+    },
+    "3": {
+      "correct": 34,
+      "total": 41,
+      "acc": 0.8293
+    }
+  },
+  "arith_error_summary": {
+    "wrong_value": 16
+  },
+  "blood_errors": [
+    {
+      "id": "blood-77b7d97221a4",
+      "difficulty": 3,
+      "gold": "aunt",
+      "pred_raw": "",
+      "pred_norm": "",
+      "n_tokens": 384,
+      "category": "format_miss_no_answer_line",
+      "side_swap_signal": false,
+      "gen_delta": null,
+      "gold_side": "paternal",
+      "pred_side": "maternal",
+      "has_answer_line": false,
+      "text_tail": "arsh's daughter.\nZoya is Harsh's daughter and Harsh is Dev's son, so Zoya is Dev's son's daughter, i.e. Dev's granddaughter.\nZoya is Dev's granddaughter and Dev is Harsh's wife, so Zoya is Harsh's wife's granddaughter, i",
+      "question": "Omkar is the son of Divya. Dev is the father of Zoya. Zoya is female. Harsh is Divya's husband. Harsh is the son of Dev. Bhavna is the mother of Zoya. Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. What is Zoya to Omkar? Complete the sentence \"Zoya is Omkar's ____.\" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word."
+    },
+    {
+      "id": "blood-6e73dd2391cf",
+      "difficulty": 3,
+      "gold": "son-in-law",
+      "pred_raw": "brother-in-law",
+      "pred_norm": "brother-in-law",
+      "n_tokens": 124,
+      "category": "generation_flip",
+      "side_swap_signal": false,
+      "gen_delta": 1,
+      "gold_side": "unspecified",
+      "pred_side": "maternal",
+      "has_answer_line": true,
+      "text_tail": "aughter, so Harsh is Leela's husband.\nHarsh is Leela's husband and Leela is Rohan's wife, so Harsh is Rohan's wife's husband, i.e. Rohan's brother-in-law.\nTherefore Harsh is Rohan's brother-in-law.\nANSWER: brother-in-law",
+      "question": "In a family, the following is known. Leela is the mother of Priya. Tanvi is Priya's daughter. Leela is the wife of Rohan. Harsh is the father of Tanvi. Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. How is Harsh related to Rohan? Complete the sentence \"Harsh is Rohan's ____.\" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word."
+    },
+    {
+      "id": "blood-2626f5614b82",
+      "difficulty": 3,
+      "gold": "sister-in-law",
+      "pred_raw": "daughter-in-law",
+      "pred_norm": "daughter-in-law",
+      "n_tokens": 144,
+      "category": "generation_flip",
+      "side_swap_signal": false,
+      "gen_delta": -1,
+      "gold_side": "unspecified",
+      "pred_side": "paternal",
+      "has_answer_line": true,
+      "text_tail": " is Ananya's son and Dev is Dev's aunt's son, so Ananya is Dev's aunt's mother, i.e. Dev's grandmother.\nTherefore Priya is Dev's aunt and Dev is Ananya's son, so Priya is Ananya's daughter-in-law.\nANSWER: daughter-in-law",
+      "question": "Dev is Ananya's son. Priya is Harsh's daughter. Dev is Rahul's son. Harsh is Rahul's father. Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. How is Priya related to Ananya? Complete the sentence \"Priya is Ananya's ____.\" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word."
+    },
+    {
+      "id": "blood-07cb0add66aa",
+      "difficulty": 2,
+      "gold": "niece",
+      "pred_raw": "sister-in-law",
+      "pred_norm": "sister-in-law",
+      "n_tokens": 111,
+      "category": "generation_flip",
+      "side_swap_signal": false,
+      "gen_delta": 1,
+      "gold_side": "unspecified",
+      "pred_side": "unspecified",
+      "has_answer_line": true,
+      "text_tail": "s sister's child, i.e. Aarav's nephew.\nSwati is Rahul's sister and Rahul is Aarav's nephew, so Swati is Aarav's sister's sister, i.e. Aarav's sister-in-law.\nTherefore Swati is Aarav's sister-in-law.\nANSWER: sister-in-law",
+      "question": "Swati is the sister of Rahul. Diya is the mother of Rahul. Aarav is the brother of Diya. Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. How is Swati related to Aarav? Complete the sentence \"Swati is Aarav's ____.\" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word."
+    },
+    {
+      "id": "blood-78f88e47eb68",
+      "difficulty": 1,
+      "gold": "father",
+      "pred_raw": "father-in-law",
+      "pred_norm": "father-in-law",
+      "n_tokens": 72,
+      "category": "inlaw_vs_blood_swap",
+      "side_swap_signal": false,
+      "gen_delta": 0,
+      "gold_side": "unspecified",
+      "pred_side": "unspecified",
+      "has_answer_line": true,
+      "text_tail": "hain of links: Suresh - Sneha - Diya.\nSuresh is Sneha's husband and Sneha is Diya's mother, so Suresh is Diya's mother's husband, i.e. Diya's father-in-law.\nTherefore Suresh is Diya's father-in-law.\nANSWER: father-in-law",
+      "question": "Suresh is the husband of Sneha. Diya is the daughter of Sneha. Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. Which relation does Suresh bear to Diya? Complete the sentence \"Suresh is Diya's ____.\" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word."
+    },
+    {
+      "id": "blood-44534b2260b7",
+      "difficulty": 3,
+      "gold": "brother-in-law",
+      "pred_raw": "grandfather",
+      "pred_norm": "grandfather",
+      "n_tokens": 163,
+      "category": "generation_flip",
+      "side_swap_signal": false,
+      "gen_delta": 2,
+      "gold_side": "unspecified",
+      "pred_side": "paternal",
+      "has_answer_line": true,
+      "text_tail": " Aarav's sister's daughter, i.e. Aarav's niece.\nVarun is Neha's father and Neha is Aarav's niece, so Varun is Aarav's father's father, i.e. Aarav's grandfather.\nTherefore Varun is Aarav's grandfather.\nANSWER: grandfather",
+      "question": "Read the following facts about a family. Yash is the father of Aarav. Yash is Ananya's father. Neha is Varun's daughter. Yash is Diya's father. Diya is Neha's mother. Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. Which relation does Varun bear to Aarav? Complete the sentence \"Varun is Aarav's ____.\" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word."
+    },
+    {
+      "id": "blood-1ac512404997",
+      "difficulty": 2,
+      "gold": "grandson",
+      "pred_raw": "son",
+      "pred_norm": "son",
+      "n_tokens": 80,
+      "category": "generation_flip",
+      "side_swap_signal": false,
+      "gen_delta": 1,
+      "gold_side": "unspecified",
+      "pred_side": "unspecified",
+      "has_answer_line": true,
+      "text_tail": "- Nikhil.\nPriya is Swati's child and Swati is Nikhil's daughter, so Priya is Nikhil's daughter.\nRavi is Priya's brother and Priya is Nikhil's daughter, so Ravi is Nikhil's son.\nTherefore Ravi is Nikhil's son.\nANSWER: son",
+      "question": "Consider these statements about the members of a joint family. Ravi is Priya's brother. Swati is Priya's mother. Swati is Nikhil's daughter. Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. What is Ravi to Nikhil? Complete the sentence \"Ravi is Nikhil's ____.\" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word."
+    },
+    {
+      "id": "blood-eeef120e0e8d",
+      "difficulty": 3,
+      "gold": "brother",
+      "pred_raw": "nephew",
+      "pred_norm": "nephew",
+      "n_tokens": 142,
+      "category": "generation_flip",
+      "side_swap_signal": false,
+      "gen_delta": -1,
+      "gold_side": "unspecified",
+      "pred_side": "unspecified",
+      "has_answer_line": true,
+      "text_tail": "'s brother and Imran is Bhavna's son, so Varun is Bhavna's son.\nVarun is Bhavna's son and Bhavna is Rahul's mother, so Varun is Rahul's mother's son, i.e. Rahul's nephew.\nTherefore Varun is Rahul's nephew.\nANSWER: nephew",
+      "question": "Read the following facts about a family. Imran is the brother of Varun. Varun is male. Bhavna is Imran's mother. Rahul is Farhan's son. Aarav is the father of Bhavna. Bhavna is Farhan's wife. Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. Which relation does Varun bear to Rahul? Complete the sentence \"Varun is Rahul's ____.\" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word."
+    },
+    {
+      "id": "blood-456a127a58f7",
+      "difficulty": 3,
+      "gold": "uncle",
+      "pred_raw": "",
+      "pred_norm": "",
+      "n_tokens": 352,
+      "category": "format_miss_no_answer_line",
+      "side_swap_signal": false,
+      "gen_delta": null,
+      "gold_side": "maternal",
+      "pred_side": "unspecified",
+      "has_answer_line": false,
+      "text_tail": "s sibling, so Ishaan is Lakshmi's father.\nIshaan is Lakshmi's father and Lakshmi is Pranav's sibling, so Ishaan is Pranav's father.\nIshaan is Pranav's father and Pranav is Lakshmi's sibling, so Ishaan is Lakshmi's father",
+      "question": "Ishaan is Lakshmi's husband. Ishaan is Nisha's father. Pranav is Lakshmi's brother. Divya is the sister of Nisha. Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. How is Pranav related to Divya? Complete the sentence \"Pranav is Divya's ____.\" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word."
+    },
+    {
+      "id": "blood-38160c54bef3",
+      "difficulty": 2,
+      "gold": "son-in-law",
+      "pred_raw": "husband",
+      "pred_norm": "husband",
+      "n_tokens": 92,
+      "category": "generation_flip",
+      "side_swap_signal": false,
+      "gen_delta": 1,
+      "gold_side": "unspecified",
+      "pred_side": "unspecified",
+      "has_answer_line": true,
+      "text_tail": "ild and Harini is Lakshmi's daughter, so Neha is Lakshmi's daughter.\nSiddharth is Neha's father and Neha is Lakshmi's daughter, so Siddharth is Lakshmi's husband.\nTherefore Siddharth is Lakshmi's husband.\nANSWER: husband",
+      "question": "Consider these statements about the members of a joint family. Siddharth is the father of Neha. Harini is the mother of Neha. Lakshmi is the mother of Harini. Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. Which relation does Siddharth bear to Lakshmi? Complete the sentence \"Siddharth is Lakshmi's ____.\" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word."
+    },
+    {
+      "id": "blood-b9dd8b7eb754",
+      "difficulty": 3,
+      "gold": "sister-in-law",
+      "pred_raw": "mother",
+      "pred_norm": "mother",
+      "n_tokens": 123,
+      "category": "generation_flip",
+      "side_swap_signal": false,
+      "gen_delta": 1,
+      "gold_side": "unspecified",
+      "pred_side": "unspecified",
+      "has_answer_line": true,
+      "text_tail": "is Neha's brother and Neha is Ishaan's sister, so Siddharth is Ishaan's brother.\nAsha is Siddharth's mother and Siddharth is Ishaan's brother, so Asha is Ishaan's mother.\nTherefore Asha is Ishaan's mother.\nANSWER: mother",
+      "question": "Ishaan is Manav's brother. Siddharth is the son of Asha. Manav is the father of Neha. Neha is Siddharth's sister. Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. Which relation does Asha bear to Ishaan? Complete the sentence \"Asha is Ishaan's ____.\" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word."
+    },
+    {
+      "id": "blood-d88fe8fd8e8f",
+      "difficulty": 3,
+      "gold": "cousin",
+      "pred_raw": "niece",
+      "pred_norm": "niece",
+      "n_tokens": 136,
+      "category": "generation_flip",
+      "side_swap_signal": false,
+      "gen_delta": -1,
+      "gold_side": "paternal",
+      "pred_side": "unspecified",
+      "has_answer_line": true,
+      "text_tail": "av's son's daughter, i.e. Gaurav's granddaughter.\nRiya is Gaurav's granddaughter and Gaurav is Kabir's father, so Riya is Kabir's father's granddaughter, i.e. Kabir's niece.\nTherefore Riya is Kabir's niece.\nANSWER: niece",
+      "question": "Gaurav is the brother of Varun. Riya is the daughter of Rohan. Rohan is Varun's brother. Gaurav is Kabir's father. Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. Which relation does Riya bear to Kabir? Complete the sentence \"Riya is Kabir's ____.\" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word."
+    },
+    {
+      "id": "blood-5a4ed98d015a",
+      "difficulty": 3,
+      "gold": "grandmother",
+      "pred_raw": "mother",
+      "pred_norm": "mother",
+      "n_tokens": 141,
+      "category": "generation_flip",
+      "side_swap_signal": false,
+      "gen_delta": -1,
+      "gold_side": "unspecified",
+      "pred_side": "unspecified",
+      "has_answer_line": true,
+      "text_tail": "\nHarini is Asha's mother and Asha is Gaurav's sister, so Harini is Gaurav's mother.\nHarini is Gaurav's mother and Gaurav is Kabir's brother, so Harini is Kabir's mother.\nTherefore Harini is Kabir's mother.\nANSWER: mother",
+      "question": "In a family, the following is known. Harini is female. Asha is Harini's daughter. Asha is Karthik's sister. Gaurav is Kabir's brother. Gaurav is Karthik's son. Aditi is the daughter of Asha. Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. What is Harini to Kabir? Complete the sentence \"Harini is Kabir's ____.\" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word."
+    },
+    {
+      "id": "blood-1cebb88098fb",
+      "difficulty": 3,
+      "gold": "daughter-in-law",
+      "pred_raw": "husband",
+      "pred_norm": "husband",
+      "n_tokens": 143,
+      "category": "generation_flip",
+      "side_swap_signal": false,
+      "gen_delta": 1,
+      "gold_side": "unspecified",
+      "pred_side": "unspecified",
+      "has_answer_line": true,
+      "text_tail": " nephew.\nLeela is Rohan's mother and Rohan is Tarun's nephew, so Leela is Tarun's mother.\nLeela is Tarun's mother and Tarun is Pooja's son, so Leela is Pooja's husband.\nTherefore Leela is Pooja's husband.\nANSWER: husband",
+      "question": "Consider these statements about the members of a joint family. Tarun is the son of Pooja. Rahul is the father of Rohan. Rahul is Tarun's brother. Imran is the father of Leela. Rohan is Leela's son. Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. What is Leela to Pooja? Complete the sentence \"Leela is Pooja's ____.\" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word."
+    }
+  ]
+}

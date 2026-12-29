@@ -54,37 +54,42 @@ $env:HF_HUB_DISABLE_SYMLINKS_WARNING="1"
 ```
 Both `solve.py` and `train_sft.py` now explicitly use UTF-8 file I/O. Merged parameter count at inference is **`1,720,574,976`** (strictly under the `2,000,000,000` cap; unmerged LoRA training counts: `sft_v2` rank-16 = `1,738,007,552`, `sft_v3` rank-32 = `1,755,440,128`).
 
-### Winning Adapter: `sft_v3` (`weights/adapter/`)
-- **`dev200`**: **`0.8520`** (`arith`: 108/125 = `0.864`, `blood`: 63/75 = `0.840`, `0` empty, `VALID`)
-- **Full `data/dev.jsonl` (1,000 puzzles, 8 families)**: **`0.6480`** (`+0.1170` over `sft_v2`, `8` empty vs `21`, `VALID`, **`466.8s` = `7.8 min`** total wall runtime)
-- Active adapter SHA-256 (`weights/adapter/adapter_model.safetensors`): `4b93b4562f839eb934d881774af6e5635095678fb1a3187d21befe35f3469fd2`
+### Winning Adapter: `grpo_v5` (`weights/adapter/`)
+- **`dev200`**: **`0.8827`** (`arith`: 109/125 = `0.872`, `blood`: 67/75 = `0.893`, `1` empty, `74.0s`, `VALID`)
+- **Full `data/dev.jsonl` (1,000 puzzles, 8 families)**: **`0.6550`** (`+0.0070` over `sft_v3`, **`+0.1240`** over `sft_v2`, `16` empty, `VALID`, **`652.4s` = `10.9 min`** verified in `out_final_dev/`)
+- Active adapter SHA-256 (`weights/adapter/adapter_model.safetensors`): `19295ce1da220cc3b74d840cb2acd4805373584759fd5d738efa7b5fcfcda2bb`
+- Prior `sft_v3` backup preserved untouched at `runs/adapter_backups/sft_v3_adapter/` (SHA-256 `4b93b4562f839eb934d881774af6e5635095678fb1a3187d21befe35f3469fd2`, Git tag `sft_v3-final`).
 
 ### Side-by-Side Ablation Results
 
 | Run | Eval Set | Adapter | Params | Objective | `arith` | `blood` | Empty | Mean Tok | Wall (s) | Proj 1,000 (min) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `out_zs` | `dev200.jsonl` | `None` (zero-shot) | 1,720,574,976 | **`0.4760`** | 89/125 (`0.712`) | 18/75 (`0.240`) | 4 | 155.1 | 480.0 | `40.0` |
-| `out_sft`\* | `dev200.jsonl` | `None` (zero-shot) | 1,720,574,976 | **`0.4760`** | 89/125 (`0.712`) | 18/75 (`0.240`) | 4 | 155.1 | 528.2 | `44.0` |
-| `out_sft_v2` | `dev200.jsonl` | `weights\adapter` (`sft_v2`) | 1,720,574,976 | **`0.8293`** | 99/125 (`0.792`) | 65/75 (`0.867`) | 0 | 103.2 | 47.2 | `3.9` |
-| **`out_sft_v3`** | `dev200.jsonl` | `weights\adapter` (`sft_v3`) | 1,720,574,976 | **`0.8520`** | 108/125 (`0.864`) | 63/75 (`0.840`) | 0 | 105.0 | 186.3 | `15.5` |
-| `out_sft_v2_dev` | `data/dev.jsonl` | `weights\adapter` (`sft_v2`) | 1,720,574,976 | **`0.5310`** | 99/125 (`0.792`) | 108/125 (`0.864`) | 21 | 174.1 | 1,780.2 | `29.7` |
-| **`out_sft_v3_dev`** | `data/dev.jsonl` | `weights\adapter` (`sft_v3`) | 1,720,574,976 | **`0.6480`** | 108/125 (`0.864`) | 101/125 (`0.808`) | 8 | 168.8 | 466.8 | **`7.8`** |
+| `out_zs` | `dev200.jsonl` | `None` (zero-shot) | 1,720,574,976 | `0.4760` | 89/125 (`0.712`) | 18/75 (`0.240`) | 4 | 155.1 | 480.0 | `40.0` |
+| `out_sft`\* | `dev200.jsonl` | `None` (zero-shot) | 1,720,574,976 | `0.4760` | 89/125 (`0.712`) | 18/75 (`0.240`) | 4 | 155.1 | 528.2 | `44.0` |
+| `out_sft_v2` | `dev200.jsonl` | `weights\adapter` (`sft_v2`) | 1,720,574,976 | `0.8293` | 99/125 (`0.792`) | 65/75 (`0.867`) | 0 | 103.2 | 47.2 | `3.9` |
+| `out_sft_v3` | `dev200.jsonl` | `weights\adapter` (`sft_v3`) | 1,720,574,976 | `0.8520` | 108/125 (`0.864`) | 63/75 (`0.840`) | 0 | 105.0 | 186.3 | `15.5` |
+| `out_grpo_v4` | `dev200.jsonl` | `runs/grpo_v4/adapter` | 1,720,574,976 | `0.8587` | 108/125 (`0.864`) | 64/75 (`0.853`) | 0 | 105.3 | 74.0 | `6.2` |
+| **`out_grpo_v5`** | `dev200.jsonl` | `weights\adapter` (`grpo_v5`) | 1,720,574,976 | **`0.8827`** | **109/125 (`0.872`)** | **67/75 (`0.893`)** | 1 | 105.8 | 74.0 | **`6.2`** |
+| `out_sft_v2_dev` | `data/dev.jsonl` | `weights\adapter` (`sft_v2`) | 1,720,574,976 | `0.5310` | 99/125 (`0.792`) | 108/125 (`0.864`) | 21 | 174.1 | 1,780.2 | `29.7` |
+| `out_sft_v3_dev` | `data/dev.jsonl` | `weights\adapter` (`sft_v3`) | 1,720,574,976 | `0.6480` | 108/125 (`0.864`) | 101/125 (`0.808`) | **8** | **168.8** | **466.8** | **`7.8`** |
+| `out_grpo_v4_dev` | `data/dev.jsonl` | `runs/grpo_v4/adapter` | 1,720,574,976 | `0.6480` | 108/125 (`0.864`) | 104/125 (`0.832`) | 16 | 168.9 | 592.0 | `9.9` |
+| **`out_final_dev`** | `data/dev.jsonl` | `weights\adapter` (`grpo_v5`) | 1,720,574,976 | **`0.6550`** | **109/125 (`0.872`)** | **111/125 (`0.888`)** | 16 | 171.1 | 652.4 | **`10.9`** |
 
 \* Audit finding: `out_sft/run_info.json` recorded `"adapter": null` and matched `out_zs/` byte-for-byte (SHA-256 identical); `weights/adapter/` was not yet wired when `out_sft` was executed.
 
 ### Full 8-Family Breakdown (`data/dev.jsonl`, 1,000 puzzles)
 
-| Family | `out_sft_v2_dev` | `out_sft_v3_dev` | Delta |
-|---|---:|---:|---:|
-| `arith` | 99/125 (`0.792`) | **108/125 (`0.864`)** | `+0.072` |
-| `blood` | **108/125 (`0.864`)** | 101/125 (`0.808`) | `-0.056` |
-| `calendar` | 47/125 (`0.376`) | **68/125 (`0.544`)** | `+0.168` |
-| `coding` | 40/125 (`0.320`) | **60/125 (`0.480`)** | `+0.160` |
-| `direction` | 80/125 (`0.640`) | **97/125 (`0.776`)** | `+0.136` |
-| `scheduling` | **43/125 (`0.344`)** | 42/125 (`0.336`) | `-0.008` |
-| `seating` | 36/125 (`0.288`) | **64/125 (`0.512`)** | `+0.224` |
-| `series` | 78/125 (`0.624`) | **108/125 (`0.864`)** | `+0.240` |
-| **Macro Objective** | `0.5310` | **`0.6480`** | **`+0.1170`** |
+| Family | `sft_v2` | `sft_v3` | `grpo_v4` | **`grpo_v5` (promoted)** | `v5 - v3` |
+|---|---:|---:|---:|---:|---:|
+| `arith` | 99/125 (`0.792`) | 108/125 (`0.864`) | 108/125 (`0.864`) | **109/125 (`0.872`)** | `+0.008` |
+| `blood` | 108/125 (`0.864`) | 101/125 (`0.808`) | 104/125 (`0.832`) | **111/125 (`0.888`)** | **`+0.080`** |
+| `calendar` | 47/125 (`0.376`) | 68/125 (`0.544`) | 69/125 (`0.552`) | **73/125 (`0.584`)** | **`+0.040`** |
+| `coding` | 40/125 (`0.320`) | 60/125 (`0.480`) | 60/125 (`0.480`) | **61/125 (`0.488`)** | `+0.008` |
+| `direction` | 80/125 (`0.640`) | 97/125 (`0.776`) | 97/125 (`0.776`) | **97/125 (`0.776`)** | `0.000` |
+| `scheduling` | 43/125 (`0.344`) | 42/125 (`0.336`) | **45/125 (`0.360`)** | 39/125 (`0.312`) | `-0.024` |
+| `seating` | 36/125 (`0.288`) | **64/125 (`0.512`)** | 59/125 (`0.472`) | 59/125 (`0.472`) | `-0.040` |
+| `series` | 78/125 (`0.624`) | **108/125 (`0.864`)** | 106/125 (`0.848`) | 106/125 (`0.848`) | `-0.016` |
+| **Macro Objective** | `0.5310` | `0.6480` | `0.6480` | **`0.6550`** | **`+0.0070`** |
 
 - **Separate unlabeled format/runtime check (`sft_v2` on `data/dev_unlabeled.jsonl`, `u00000`–`u00999`, 0 overlap with `data/dev.jsonl`)**: `979/1,000` non-empty, `VALID`, `957s` (`16.0 min`), mean `173.5 tok/puzzle`.
 
@@ -103,13 +108,15 @@ Both `solve.py` and `train_sft.py` now explicitly use UTF-8 file I/O. Merged par
 ### Training Runs & Artifacts
 - **`v2` mix (`scripts/build_v2_dataset.py`)**: `8,000` unique zero-leakage rows (`6,800` `train.jsonl`, `800` synthetic 3–5 hop `blood`, `400` strict concise `ANSWER:`). `runs/sft_v2/`: `rank=16`, `lr=1.5e-4`, `bf16`, `max_len=1024`, `500` steps, `1,915.5s`, loss `1.472 → 0.04089` (avg `0.1578`). Backup saved in `runs/adapter_backups/sft_v2_adapter/` (SHA-256 `cd1b31933c1f13f193792b87c652cb8322e6ab1942efd6730d95ddaacbbb8803`).
 - **`v3` mix (`scripts/build_v3_dataset.py`)**: `20,000` unique zero-leakage rows (`18,600` balanced `train.jsonl` across all 8 families, `1,000` synthetic 3–5 hop `blood`, `400` strict concise `ANSWER:`). `runs/sft_v3/`: `rank=32`, `alpha=64`, `lr=1.5e-4`, `weight_decay=0.01`, `bf16`, `max_len=1280`, `group_by_length`, `micro_bs=2`, `grad_accum=8`, `1,250` steps, `2,278.8s` (`3,006.5 tok/s`), loss `1.385 → 0.01539` (avg `0.09632`).
+- **GRPO/RLVR stage (`scripts/train_grpo_v4.py`)**: Pure-PyTorch dual-adapter trainer (`"default"` trainable + `"ref"` frozen `sft_v3` KL anchor, `+1.0` exact match, `+0.1` strict `ANSWER:` bonus, `-bad_penalty` for empty/loop/truncation, `beta=0.02`, `max_comp=640`, `LoopStop`).
+  - `grpo_v4` (`data/train_v4_rl.jsonl`, `0` dev & `0` `v3` overlap): `320` prompts (`G=4`, `temp=0.85`, `lr=5e-6`, `bad_penalty=0.5`), `130` informative (`40.6%`), `33` steps, `2,054.6s`, `reward_mean=+0.5995`, `exact_rate=0.5086`, `kl=0.0004`, adapter SHA-256 `57211c16c5660674ecbbe987d6f93a71a5ed2b0a77e9ec07c43c89717afe2388`.
+  - **`grpo_v5` (promoted)** (`data/train_v5_rl.jsonl`, `1,200` prompts, `0` dev & `0` `v3` overlap, d1–d2 shifted `scheduling`/`seating` + `80` nested `blood` + `40` work-rate/fraction `arith`): `480` prompts (`G=6`, `temp=1.0`, `lr=1e-5`, `bad_penalty=1.0`, `grad_accum_prompts=2`), **`263` informative (`54.8%`)**, **`132` steps**, `4,458.2s`, **`reward_mean=+0.6467`**, **`exact_rate=0.5538`**, `fmt_rate=0.9913`, `empty_rate=0.0063`, `kl=0.0043`.
 - Reports & manifests:
-  - [`reports/error_analysis_out_sft_dev200.md`](reports/error_analysis_out_sft_dev200.md)
-  - [`reports/error_analysis_out_sft_v2_dev200.md`](reports/error_analysis_out_sft_v2_dev200.md)
-  - [`reports/error_analysis_out_sft_v2_dev1000.md`](reports/error_analysis_out_sft_v2_dev1000.md)
-  - [`reports/error_analysis_out_sft_v3_dev200.md`](reports/error_analysis_out_sft_v3_dev200.md)
+  - [`reports/final_report.md`](reports/final_report.md)
+  - [`reports/demo_script_3min.md`](reports/demo_script_3min.md)
+  - [`reports/submission_packaging.md`](reports/submission_packaging.md)
   - [`reports/error_analysis_out_sft_v3_dev1000.md`](reports/error_analysis_out_sft_v3_dev1000.md)
-  - [`reports/train_v2_mix_report.md`](reports/train_v2_mix_report.md)
-  - [`reports/train_v3_mix_report.md`](reports/train_v3_mix_report.md)
+  - [`reports/error_analysis_out_grpo_v4_dev1000.md`](reports/error_analysis_out_grpo_v4_dev1000.md)
+  - [`reports/error_analysis_out_grpo_v5_dev1000.md`](reports/error_analysis_out_grpo_v5_dev1000.md)
   - [`reports/ablation_table.md`](reports/ablation_table.md)
-  - [`reports/sha256_manifest.md`](reports/sha256_manifest.md) (`.json`, `58` files hashed)
+  - [`reports/sha256_manifest.md`](reports/sha256_manifest.md) (`.json`, `97` files hashed)

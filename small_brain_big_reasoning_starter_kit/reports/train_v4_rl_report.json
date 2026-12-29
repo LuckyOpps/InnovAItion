@@ -1,0 +1,48 @@
+{
+  "out_file": "data/train_v4_rl.jsonl",
+  "seed": 404,
+  "total_prompts": 1200,
+  "dev_overlap": 0,
+  "overlap_with_train_v3_ids": 0,
+  "counts_by_family": {
+    "arith": 100,
+    "blood": 140,
+    "calendar": 180,
+    "coding": 220,
+    "direction": 30,
+    "scheduling": 280,
+    "seating": 220,
+    "series": 30
+  },
+  "counts_by_source": {
+    "synth_arith_rate_rl": 40,
+    "synth_blood_nested_rl": 80,
+    "train_unused_rl": 1080
+  },
+  "counts_by_family_difficulty": {
+    "arith:d1": 8,
+    "arith:d2": 46,
+    "arith:d3": 46,
+    "blood:d1": 4,
+    "blood:d2": 53,
+    "blood:d3": 83,
+    "calendar:d1": 44,
+    "calendar:d2": 65,
+    "calendar:d3": 71,
+    "coding:d1": 60,
+    "coding:d2": 80,
+    "coding:d3": 80,
+    "direction:d1": 6,
+    "direction:d2": 11,
+    "direction:d3": 13,
+    "scheduling:d1": 80,
+    "scheduling:d2": 104,
+    "scheduling:d3": 96,
+    "seating:d1": 60,
+    "seating:d2": 80,
+    "seating:d3": 80,
+    "series:d1": 4,
+    "series:d2": 9,
+    "series:d3": 17
+  }
+}
