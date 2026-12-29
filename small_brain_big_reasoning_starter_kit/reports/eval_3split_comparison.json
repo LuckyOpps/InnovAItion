@@ -1,0 +1,452 @@
+{
+  "weights": {
+    "seen": 0.3,
+    "harder": 0.3,
+    "unseen": 0.4
+  },
+  "floor": 0.01,
+  "models": {
+    "sft_v3": {
+      "adapter_dir": "runs/adapter_backups/sft_v3_adapter",
+      "seen": {
+        "out_dir": "out_sft_v3_dev",
+        "labels": "data/dev.jsonl",
+        "n_puzzles": 1000,
+        "macro_acc": 0.648,
+        "objective_fn": 0.648,
+        "families": {
+          "arith": {
+            "correct": 108,
+            "total": 125,
+            "acc": 0.864
+          },
+          "blood": {
+            "correct": 101,
+            "total": 125,
+            "acc": 0.808
+          },
+          "calendar": {
+            "correct": 68,
+            "total": 125,
+            "acc": 0.544
+          },
+          "coding": {
+            "correct": 60,
+            "total": 125,
+            "acc": 0.48
+          },
+          "direction": {
+            "correct": 97,
+            "total": 125,
+            "acc": 0.776
+          },
+          "scheduling": {
+            "correct": 42,
+            "total": 125,
+            "acc": 0.336
+          },
+          "seating": {
+            "correct": 64,
+            "total": 125,
+            "acc": 0.512
+          },
+          "series": {
+            "correct": 108,
+            "total": 125,
+            "acc": 0.864
+          }
+        },
+        "empty_answers": 8,
+        "mean_tokens": 168.77,
+        "wall_seconds": 466.8,
+        "n_params": 1720574976,
+        "adapter": "weights\\adapter"
+      },
+      "harder": {
+        "out_dir": "out_sft_v3_harder",
+        "labels": "data/eval_harder_local.jsonl",
+        "n_puzzles": 240,
+        "macro_acc": 0.3792,
+        "objective_fn": 0.3792,
+        "families": {
+          "arith": {
+            "correct": 6,
+            "total": 30,
+            "acc": 0.2
+          },
+          "blood": {
+            "correct": 17,
+            "total": 30,
+            "acc": 0.5667
+          },
+          "calendar": {
+            "correct": 1,
+            "total": 30,
+            "acc": 0.0333
+          },
+          "coding": {
+            "correct": 0,
+            "total": 30,
+            "acc": 0.0
+          },
+          "direction": {
+            "correct": 18,
+            "total": 30,
+            "acc": 0.6
+          },
+          "scheduling": {
+            "correct": 19,
+            "total": 30,
+            "acc": 0.6333
+          },
+          "seating": {
+            "correct": 20,
+            "total": 30,
+            "acc": 0.6667
+          },
+          "series": {
+            "correct": 10,
+            "total": 30,
+            "acc": 0.3333
+          }
+        },
+        "empty_answers": 12,
+        "mean_tokens": 225.34,
+        "wall_seconds": 307.9,
+        "n_params": 1720574976,
+        "adapter": "runs/adapter_backups/sft_v3_adapter"
+      },
+      "unseen": {
+        "out_dir": "out_sft_v3_unseen",
+        "labels": "data/eval_unseen_local.jsonl",
+        "n_puzzles": 240,
+        "macro_acc": 0.5402,
+        "objective_fn": 0.5402,
+        "families": {
+          "bbh_boolean": {
+            "correct": 24,
+            "total": 30,
+            "acc": 0.8
+          },
+          "bbh_fallacies": {
+            "correct": 14,
+            "total": 31,
+            "acc": 0.4516
+          },
+          "bbh_logical_ded": {
+            "correct": 10,
+            "total": 28,
+            "acc": 0.3571
+          },
+          "bbh_tracking": {
+            "correct": 10,
+            "total": 29,
+            "acc": 0.3448
+          },
+          "bbh_web_of_lies": {
+            "correct": 24,
+            "total": 34,
+            "acc": 0.7059
+          },
+          "bbh_word_sorting": {
+            "correct": 14,
+            "total": 30,
+            "acc": 0.4667
+          },
+          "zebra_logic": {
+            "correct": 38,
+            "total": 58,
+            "acc": 0.6552
+          }
+        },
+        "empty_answers": 14,
+        "mean_tokens": 171.81,
+        "wall_seconds": 362.7,
+        "n_params": 1720574976,
+        "adapter": "runs/adapter_backups/sft_v3_adapter"
+      },
+      "combined_S": 0.513,
+      "total_empty": 34,
+      "total_wall_s": 1137.4,
+      "worst_families": [
+        {
+          "split": "harder",
+          "family": "coding",
+          "correct": 0,
+          "total": 30,
+          "acc": 0.0
+        },
+        {
+          "split": "harder",
+          "family": "calendar",
+          "correct": 1,
+          "total": 30,
+          "acc": 0.0333
+        },
+        {
+          "split": "harder",
+          "family": "arith",
+          "correct": 6,
+          "total": 30,
+          "acc": 0.2
+        },
+        {
+          "split": "harder",
+          "family": "series",
+          "correct": 10,
+          "total": 30,
+          "acc": 0.3333
+        },
+        {
+          "split": "seen",
+          "family": "scheduling",
+          "correct": 42,
+          "total": 125,
+          "acc": 0.336
+        },
+        {
+          "split": "unseen",
+          "family": "bbh_tracking",
+          "correct": 10,
+          "total": 29,
+          "acc": 0.3448
+        },
+        {
+          "split": "unseen",
+          "family": "bbh_logical_ded",
+          "correct": 10,
+          "total": 28,
+          "acc": 0.3571
+        },
+        {
+          "split": "unseen",
+          "family": "bbh_fallacies",
+          "correct": 14,
+          "total": 31,
+          "acc": 0.4516
+        }
+      ]
+    },
+    "grpo_v5": {
+      "adapter_dir": "runs/grpo_v5/adapter",
+      "seen": {
+        "out_dir": "out_grpo_v5_dev",
+        "labels": "data/dev.jsonl",
+        "n_puzzles": 1000,
+        "macro_acc": 0.655,
+        "objective_fn": 0.655,
+        "families": {
+          "arith": {
+            "correct": 109,
+            "total": 125,
+            "acc": 0.872
+          },
+          "blood": {
+            "correct": 111,
+            "total": 125,
+            "acc": 0.888
+          },
+          "calendar": {
+            "correct": 73,
+            "total": 125,
+            "acc": 0.584
+          },
+          "coding": {
+            "correct": 61,
+            "total": 125,
+            "acc": 0.488
+          },
+          "direction": {
+            "correct": 97,
+            "total": 125,
+            "acc": 0.776
+          },
+          "scheduling": {
+            "correct": 39,
+            "total": 125,
+            "acc": 0.312
+          },
+          "seating": {
+            "correct": 59,
+            "total": 125,
+            "acc": 0.472
+          },
+          "series": {
+            "correct": 106,
+            "total": 125,
+            "acc": 0.848
+          }
+        },
+        "empty_answers": 16,
+        "mean_tokens": 171.12,
+        "wall_seconds": 622.7,
+        "n_params": 1720574976,
+        "adapter": "runs/grpo_v5/adapter"
+      },
+      "harder": {
+        "out_dir": "out_grpo_v5_harder",
+        "labels": "data/eval_harder_local.jsonl",
+        "n_puzzles": 240,
+        "macro_acc": 0.3792,
+        "objective_fn": 0.3792,
+        "families": {
+          "arith": {
+            "correct": 5,
+            "total": 30,
+            "acc": 0.1667
+          },
+          "blood": {
+            "correct": 20,
+            "total": 30,
+            "acc": 0.6667
+          },
+          "calendar": {
+            "correct": 2,
+            "total": 30,
+            "acc": 0.0667
+          },
+          "coding": {
+            "correct": 0,
+            "total": 30,
+            "acc": 0.0
+          },
+          "direction": {
+            "correct": 18,
+            "total": 30,
+            "acc": 0.6
+          },
+          "scheduling": {
+            "correct": 16,
+            "total": 30,
+            "acc": 0.5333
+          },
+          "seating": {
+            "correct": 19,
+            "total": 30,
+            "acc": 0.6333
+          },
+          "series": {
+            "correct": 11,
+            "total": 30,
+            "acc": 0.3667
+          }
+        },
+        "empty_answers": 26,
+        "mean_tokens": 266.95,
+        "wall_seconds": 509.4,
+        "n_params": 1720574976,
+        "adapter": "runs/grpo_v5/adapter"
+      },
+      "unseen": {
+        "out_dir": "out_grpo_v5_unseen",
+        "labels": "data/eval_unseen_local.jsonl",
+        "n_puzzles": 240,
+        "macro_acc": 0.5603,
+        "objective_fn": 0.5603,
+        "families": {
+          "bbh_boolean": {
+            "correct": 24,
+            "total": 30,
+            "acc": 0.8
+          },
+          "bbh_fallacies": {
+            "correct": 16,
+            "total": 31,
+            "acc": 0.5161
+          },
+          "bbh_logical_ded": {
+            "correct": 13,
+            "total": 28,
+            "acc": 0.4643
+          },
+          "bbh_tracking": {
+            "correct": 13,
+            "total": 29,
+            "acc": 0.4483
+          },
+          "bbh_web_of_lies": {
+            "correct": 17,
+            "total": 34,
+            "acc": 0.5
+          },
+          "bbh_word_sorting": {
+            "correct": 12,
+            "total": 30,
+            "acc": 0.4
+          },
+          "zebra_logic": {
+            "correct": 46,
+            "total": 58,
+            "acc": 0.7931
+          }
+        },
+        "empty_answers": 11,
+        "mean_tokens": 166.51,
+        "wall_seconds": 436.5,
+        "n_params": 1720574976,
+        "adapter": "runs/grpo_v5/adapter"
+      },
+      "combined_S": 0.5223,
+      "total_empty": 53,
+      "total_wall_s": 1568.6,
+      "worst_families": [
+        {
+          "split": "harder",
+          "family": "coding",
+          "correct": 0,
+          "total": 30,
+          "acc": 0.0
+        },
+        {
+          "split": "harder",
+          "family": "calendar",
+          "correct": 2,
+          "total": 30,
+          "acc": 0.0667
+        },
+        {
+          "split": "harder",
+          "family": "arith",
+          "correct": 5,
+          "total": 30,
+          "acc": 0.1667
+        },
+        {
+          "split": "seen",
+          "family": "scheduling",
+          "correct": 39,
+          "total": 125,
+          "acc": 0.312
+        },
+        {
+          "split": "harder",
+          "family": "series",
+          "correct": 11,
+          "total": 30,
+          "acc": 0.3667
+        },
+        {
+          "split": "unseen",
+          "family": "bbh_word_sorting",
+          "correct": 12,
+          "total": 30,
+          "acc": 0.4
+        },
+        {
+          "split": "unseen",
+          "family": "bbh_tracking",
+          "correct": 13,
+          "total": 29,
+          "acc": 0.4483
+        },
+        {
+          "split": "unseen",
+          "family": "bbh_logical_ded",
+          "correct": 13,
+          "total": 28,
+          "acc": 0.4643
+        }
+      ]
+    }
+  }
+}

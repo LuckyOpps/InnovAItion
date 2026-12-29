@@ -1,15 +1,15 @@
 {
-  "generated_at_utc": "2026-12-29T08:47:13.219652+00:00",
+  "generated_at_utc": "2026-12-29T12:12:04.376587+00:00",
   "root": "D:\\starter kit\\small_brain_big_reasoning_starter_kit",
-  "file_count": 97,
+  "file_count": 135,
   "base_model_weight_sha256_from_run_info": {
     "weights/base/model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
     "weights/base/model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
   },
   "active_adapter_sha256": {
     "weights/adapter/README.md": "27dd93d8cfa0d02807b64f4706db00806b8436c03eee590f5e6337880731c3c9",
-    "weights/adapter/adapter_config.json": "36653c1bdda1fda3684ee3ce217f236afa304549b575b93a0b90bf2f51627659",
-    "weights/adapter/adapter_model.safetensors": "19295ce1da220cc3b74d840cb2acd4805373584759fd5d738efa7b5fcfcda2bb",
+    "weights/adapter/adapter_config.json": "2b1d7817da09fbfc27b4f780402e9553a8fa448e96f307ae2587817cf483a324",
+    "weights/adapter/adapter_model.safetensors": "2c7687aef956f1a11cd56e67cdf312fd369bdff81eeaefbb05303bd87714569c",
     "weights/adapter/chat_template.jinja": "51fa65c79bb57f058dc7ef8734884bd325fe9d45bb03a61bfef59785d3bc2da9",
     "weights/adapter/tokenizer.json": "79cb3c783570f1b8fe73b9ed530ae50cae9ce4b6344c0b5edefc50478847eaa4",
     "weights/adapter/tokenizer_config.json": "1f18fb516a5b9ec1286b09ef8df6cbe736ad8298c77d99953d85f182572b273e"
@@ -45,10 +45,52 @@
     },
     {
       "category": "run_info",
+      "path": "out_grpo_v5_adv/run_info.json",
+      "size_bytes": 737,
+      "mtime_utc": "2026-12-29T10:05:52.452456+00:00",
+      "sha256": "b45b96136f88d4d58922e89cde44eea7ad63a2b2ade916844e724a85baecbfb3"
+    },
+    {
+      "category": "run_info",
       "path": "out_grpo_v5_dev/run_info.json",
       "size_bytes": 735,
       "mtime_utc": "2026-12-29T08:14:42.486385+00:00",
       "sha256": "ea869b0b8ac6c6570a471ff1daf3774c885f883f19900dadc803c77bd409527d"
+    },
+    {
+      "category": "run_info",
+      "path": "out_grpo_v5_harder/run_info.json",
+      "size_bytes": 743,
+      "mtime_utc": "2026-12-29T09:15:30.597672+00:00",
+      "sha256": "d0d5d7b430c51592b803a1a3e623a1d3ed48739de0f8166b2eb95be815346083"
+    },
+    {
+      "category": "run_info",
+      "path": "out_grpo_v5_unseen/run_info.json",
+      "size_bytes": 744,
+      "mtime_utc": "2026-12-29T09:22:51.312598+00:00",
+      "sha256": "86e27af8d9239b180b6acb51054088cf8dc9efe5e505ddb77700a1ea2d8d8afb"
+    },
+    {
+      "category": "run_info",
+      "path": "out_grpo_v6_harder/run_info.json",
+      "size_bytes": 748,
+      "mtime_utc": "2026-12-29T11:38:29.799908+00:00",
+      "sha256": "a04e2e1c06a58e8103d025ac9d9ef52e4043972eeb9d262d3a6ea1c1b3a36ff3"
+    },
+    {
+      "category": "run_info",
+      "path": "out_grpo_v6_seen/run_info.json",
+      "size_bytes": 740,
+      "mtime_utc": "2026-12-29T11:31:58.852641+00:00",
+      "sha256": "1c28f0f232cf0bc0544b561685362c6336203b94f3ece9dd85d94eac1e51a9a6"
+    },
+    {
+      "category": "run_info",
+      "path": "out_grpo_v6_unseen/run_info.json",
+      "size_bytes": 748,
+      "mtime_utc": "2026-12-29T11:43:48.011252+00:00",
+      "sha256": "c2b5163b398df521ef06a82940fb7eaac41085d87ab5b4a484174b73013e1dd0"
     },
     {
       "category": "run_info",
@@ -87,10 +129,31 @@
     },
     {
       "category": "run_info",
+      "path": "out_sft_v3_adv/run_info.json",
+      "size_bytes": 766,
+      "mtime_utc": "2026-12-29T10:16:36.938822+00:00",
+      "sha256": "05bd0f06ca50821e3ee7f1b83a862262d07bb41efa7643fa7be1fdd0931ee632"
+    },
+    {
+      "category": "run_info",
       "path": "out_sft_v3_dev/run_info.json",
       "size_bytes": 727,
       "mtime_utc": "2026-12-29T02:56:36.232464+00:00",
       "sha256": "0867b5389e29fae3cc44f6b6bf2c722499843236d947400c8bf9319d4a571cd6"
+    },
+    {
+      "category": "run_info",
+      "path": "out_sft_v3_harder/run_info.json",
+      "size_bytes": 764,
+      "mtime_utc": "2026-12-29T09:00:50.367626+00:00",
+      "sha256": "1e87d9fd3b4f0d592b8057221b1e895a6f13e1bb93b006495aba72e38e7889fc"
+    },
+    {
+      "category": "run_info",
+      "path": "out_sft_v3_unseen/run_info.json",
+      "size_bytes": 774,
+      "mtime_utc": "2026-12-29T09:06:57.066998+00:00",
+      "sha256": "3a959cc2e26c6ff00c37135e26a7c323515c958b87aeb7580cbd2abed9051f4f"
     },
     {
       "category": "run_info",
@@ -129,10 +192,52 @@
     },
     {
       "category": "predictions",
+      "path": "out_grpo_v5_adv/predictions.csv",
+      "size_bytes": 4510,
+      "mtime_utc": "2026-12-29T10:05:49.247471+00:00",
+      "sha256": "a4fc2ff9e10dd000ee3d15ed8218331784eb56c4e2679cc61cde4aa0193aa0ee"
+    },
+    {
+      "category": "predictions",
       "path": "out_grpo_v5_dev/predictions.csv",
       "size_bytes": 28031,
       "mtime_utc": "2026-12-29T08:14:39.940611+00:00",
       "sha256": "54e123f386a60e112586df75b2db3c9b387f3c4b079e75a961961b3a11a82995"
+    },
+    {
+      "category": "predictions",
+      "path": "out_grpo_v5_harder/predictions.csv",
+      "size_bytes": 8364,
+      "mtime_utc": "2026-12-29T09:15:27.582944+00:00",
+      "sha256": "781f352e2fbabeac6a5b9c25c6696f8300098045702455063f291b9fbb659094"
+    },
+    {
+      "category": "predictions",
+      "path": "out_grpo_v5_unseen/predictions.csv",
+      "size_bytes": 10543,
+      "mtime_utc": "2026-12-29T09:22:48.636846+00:00",
+      "sha256": "406b9e6e2ef5a6b6f8b391f00edde832487c6555fd522548b035507a8de39085"
+    },
+    {
+      "category": "predictions",
+      "path": "out_grpo_v6_harder/predictions.csv",
+      "size_bytes": 8495,
+      "mtime_utc": "2026-12-29T11:38:26.942685+00:00",
+      "sha256": "cc3585760dfb26f71c80dc33da9ba9a1375564d2b5417bf0df1989030d99c69c"
+    },
+    {
+      "category": "predictions",
+      "path": "out_grpo_v6_seen/predictions.csv",
+      "size_bytes": 27975,
+      "mtime_utc": "2026-12-29T11:31:55.696613+00:00",
+      "sha256": "a8cb83a13af976aa426ffe34762e020da09d29ae16104889007677b422c68e5c"
+    },
+    {
+      "category": "predictions",
+      "path": "out_grpo_v6_unseen/predictions.csv",
+      "size_bytes": 10494,
+      "mtime_utc": "2026-12-29T11:43:45.045409+00:00",
+      "sha256": "61b969acfc1a7c99719a5f128a1198deaa5f998390696e04d03d1e5ed2c12f42"
     },
     {
       "category": "predictions",
@@ -171,10 +276,31 @@
     },
     {
       "category": "predictions",
+      "path": "out_sft_v3_adv/predictions.csv",
+      "size_bytes": 4599,
+      "mtime_utc": "2026-12-29T10:16:33.505650+00:00",
+      "sha256": "cee7c0d093161c7839cb144156437b82340177ddcd8d5377506f7433df6d71bd"
+    },
+    {
+      "category": "predictions",
       "path": "out_sft_v3_dev/predictions.csv",
       "size_bytes": 28013,
       "mtime_utc": "2026-12-29T02:56:33.056087+00:00",
       "sha256": "2319daedee3aa95d006a442a3b1c55f660ebf786eda4c0ad82248399fd233c9b"
+    },
+    {
+      "category": "predictions",
+      "path": "out_sft_v3_harder/predictions.csv",
+      "size_bytes": 8498,
+      "mtime_utc": "2026-12-29T09:00:47.161239+00:00",
+      "sha256": "43bd4cdaeb6dfe6c8e65d3b0cf1d1961bda54da7d40b3677317579f4f93a1cc5"
+    },
+    {
+      "category": "predictions",
+      "path": "out_sft_v3_unseen/predictions.csv",
+      "size_bytes": 10459,
+      "mtime_utc": "2026-12-29T09:06:54.217333+00:00",
+      "sha256": "46062824babe673c7d2223fdcab862f5ba0bb12b71b0ca5dc31b9467cb846de0"
     },
     {
       "category": "predictions",
@@ -213,10 +339,52 @@
     },
     {
       "category": "generations",
+      "path": "out_grpo_v5_adv/generations.jsonl",
+      "size_bytes": 94413,
+      "mtime_utc": "2026-12-29T10:05:49.249475+00:00",
+      "sha256": "7270e55536627be7cd941df1639fcc7f1f3680d080c533d611b88431086d0c6a"
+    },
+    {
+      "category": "generations",
       "path": "out_grpo_v5_dev/generations.jsonl",
       "size_bytes": 583221,
       "mtime_utc": "2026-12-29T08:14:39.945611+00:00",
       "sha256": "5686ba6e07dc294c7802a9dac25cd17040e4969d063288a1847186594bd2cd2c"
+    },
+    {
+      "category": "generations",
+      "path": "out_grpo_v5_harder/generations.jsonl",
+      "size_bytes": 186014,
+      "mtime_utc": "2026-12-29T09:15:27.584443+00:00",
+      "sha256": "0d97b1db0487b1b2643ebd9261604c7648f8454da92b28c780b3eb2425ab91c3"
+    },
+    {
+      "category": "generations",
+      "path": "out_grpo_v5_unseen/generations.jsonl",
+      "size_bytes": 161492,
+      "mtime_utc": "2026-12-29T09:22:48.637847+00:00",
+      "sha256": "5588e39912ad0febc62a0d07e0a742e7f8fb72d134e88b72fe61768973207a42"
+    },
+    {
+      "category": "generations",
+      "path": "out_grpo_v6_harder/generations.jsonl",
+      "size_bytes": 169285,
+      "mtime_utc": "2026-12-29T11:38:26.943682+00:00",
+      "sha256": "ac71cd5d5379d6a2cc9718f280b27a36978ccbe7b18e30952ed261096e7c777d"
+    },
+    {
+      "category": "generations",
+      "path": "out_grpo_v6_seen/generations.jsonl",
+      "size_bytes": 580194,
+      "mtime_utc": "2026-12-29T11:31:55.700613+00:00",
+      "sha256": "bee82dded54d793ca8eb767a67607a72c2745f333df480039d24accb780f5865"
+    },
+    {
+      "category": "generations",
+      "path": "out_grpo_v6_unseen/generations.jsonl",
+      "size_bytes": 143945,
+      "mtime_utc": "2026-12-29T11:43:45.046410+00:00",
+      "sha256": "be7517f061f74266870cf461cf177413fbb6f220694ab6f425f0d89fa5951220"
     },
     {
       "category": "generations",
@@ -255,10 +423,31 @@
     },
     {
       "category": "generations",
+      "path": "out_sft_v3_adv/generations.jsonl",
+      "size_bytes": 80965,
+      "mtime_utc": "2026-12-29T10:16:33.506651+00:00",
+      "sha256": "cb52e5869aa2354b744bb6dbed2271386630f562a31e82ee758b91851e36349f"
+    },
+    {
+      "category": "generations",
       "path": "out_sft_v3_dev/generations.jsonl",
       "size_bytes": 579139,
       "mtime_utc": "2026-12-29T02:56:33.061085+00:00",
       "sha256": "83f5a2cf4f2a93d76660c1a9d096b218710dddf0823d200d9e99b0c1c3e2162e"
+    },
+    {
+      "category": "generations",
+      "path": "out_sft_v3_harder/generations.jsonl",
+      "size_bytes": 170089,
+      "mtime_utc": "2026-12-29T09:00:47.163237+00:00",
+      "sha256": "c57164d0f09330ab93e7bf980b6d565761c202af1ec8f65af9127292cb1b3ac4"
+    },
+    {
+      "category": "generations",
+      "path": "out_sft_v3_unseen/generations.jsonl",
+      "size_bytes": 167247,
+      "mtime_utc": "2026-12-29T09:06:54.218832+00:00",
+      "sha256": "44831c8d7611a12bae9ce950c642ad7407b4267d592b398eb5b9dd7c588123ed"
     },
     {
       "category": "generations",
@@ -280,6 +469,13 @@
       "size_bytes": 768,
       "mtime_utc": "2026-12-29T08:02:40.346139+00:00",
       "sha256": "fa35c373b3292011159a41f257f4f7e37ea6a2214e7c9f48ce9a13ab566c1859"
+    },
+    {
+      "category": "training_summary",
+      "path": "runs/grpo_v6/train_metrics.json",
+      "size_bytes": 931,
+      "mtime_utc": "2026-12-29T11:13:54.801282+00:00",
+      "sha256": "f58dce8ed32a42baac1938fcfa55eb7c2403f9f84070ef82e41b8f4fca721800"
     },
     {
       "category": "training_summary",
@@ -374,6 +570,41 @@
     },
     {
       "category": "training_logs",
+      "path": "runs/grpo_v6/logs/log_history.jsonl",
+      "size_bytes": 14724,
+      "mtime_utc": "2026-12-29T11:13:54.471852+00:00",
+      "sha256": "7d148ad1c8644aacab5b71cc757bc9e86a27ce409fdc4f4dacdb25e7245c9ff3"
+    },
+    {
+      "category": "training_logs",
+      "path": "runs/grpo_v6/logs/run_summary.json",
+      "size_bytes": 931,
+      "mtime_utc": "2026-12-29T11:13:54.801282+00:00",
+      "sha256": "f58dce8ed32a42baac1938fcfa55eb7c2403f9f84070ef82e41b8f4fca721800"
+    },
+    {
+      "category": "training_logs",
+      "path": "runs/grpo_v6/logs/train_config.json",
+      "size_bytes": 1269,
+      "mtime_utc": "2026-12-29T10:23:01.952681+00:00",
+      "sha256": "6231f9d815df1e04a6a22e02a63e1430c8c251e15e9ae5c13adf87aa8e14050b"
+    },
+    {
+      "category": "training_logs",
+      "path": "runs/grpo_v6/logs/train_stderr.log",
+      "size_bytes": 2960,
+      "mtime_utc": "2026-12-29T10:23:01.853163+00:00",
+      "sha256": "73eb8f3ab8c75cae352d3810461dfd4da5e8d7f819c26c0c1a1d9bfe625915ac"
+    },
+    {
+      "category": "training_logs",
+      "path": "runs/grpo_v6/logs/train_stdout.log",
+      "size_bytes": 8448,
+      "mtime_utc": "2026-12-29T11:13:54.805281+00:00",
+      "sha256": "af1e7ec6706d2305d4c17aaaa831da31c987deff2bf6f1141df380cb789a9720"
+    },
+    {
+      "category": "training_logs",
       "path": "runs/sft/logs/log_history.jsonl",
       "size_bytes": 845,
       "mtime_utc": "2026-12-28T16:48:04.402753+00:00",
@@ -460,42 +691,42 @@
       "category": "active_adapter",
       "path": "weights/adapter/README.md",
       "size_bytes": 5178,
-      "mtime_utc": "2026-12-29T08:02:40.025606+00:00",
+      "mtime_utc": "2026-12-29T11:13:54.496353+00:00",
       "sha256": "27dd93d8cfa0d02807b64f4706db00806b8436c03eee590f5e6337880731c3c9"
     },
     {
       "category": "active_adapter",
       "path": "weights/adapter/adapter_config.json",
       "size_bytes": 1242,
-      "mtime_utc": "2026-12-29T08:02:40.199624+00:00",
-      "sha256": "36653c1bdda1fda3684ee3ce217f236afa304549b575b93a0b90bf2f51627659"
+      "mtime_utc": "2026-12-29T11:13:54.663581+00:00",
+      "sha256": "2b1d7817da09fbfc27b4f780402e9553a8fa448e96f307ae2587817cf483a324"
     },
     {
       "category": "active_adapter",
       "path": "weights/adapter/adapter_model.safetensors",
       "size_bytes": 139512976,
-      "mtime_utc": "2026-12-29T08:02:40.198121+00:00",
-      "sha256": "19295ce1da220cc3b74d840cb2acd4805373584759fd5d738efa7b5fcfcda2bb"
+      "mtime_utc": "2026-12-29T11:13:54.662079+00:00",
+      "sha256": "2c7687aef956f1a11cd56e67cdf312fd369bdff81eeaefbb05303bd87714569c"
     },
     {
       "category": "active_adapter",
       "path": "weights/adapter/chat_template.jinja",
       "size_bytes": 4256,
-      "mtime_utc": "2026-12-29T08:02:40.200624+00:00",
+      "mtime_utc": "2026-12-29T11:13:54.665290+00:00",
       "sha256": "51fa65c79bb57f058dc7ef8734884bd325fe9d45bb03a61bfef59785d3bc2da9"
     },
     {
       "category": "active_adapter",
       "path": "weights/adapter/tokenizer.json",
       "size_bytes": 11422817,
-      "mtime_utc": "2026-12-29T08:02:40.250138+00:00",
+      "mtime_utc": "2026-12-29T11:13:54.710269+00:00",
       "sha256": "79cb3c783570f1b8fe73b9ed530ae50cae9ce4b6344c0b5edefc50478847eaa4"
     },
     {
       "category": "active_adapter",
       "path": "weights/adapter/tokenizer_config.json",
       "size_bytes": 723,
-      "mtime_utc": "2026-12-29T08:02:40.201124+00:00",
+      "mtime_utc": "2026-12-29T11:13:54.665795+00:00",
       "sha256": "1f18fb516a5b9ec1286b09ef8df6cbe736ad8298c77d99953d85f182572b273e"
     },
     {
@@ -511,6 +742,13 @@
       "size_bytes": 139512976,
       "mtime_utc": "2026-12-29T08:02:40.198121+00:00",
       "sha256": "19295ce1da220cc3b74d840cb2acd4805373584759fd5d738efa7b5fcfcda2bb"
+    },
+    {
+      "category": "trained_adapter_weights",
+      "path": "runs/grpo_v6/adapter/adapter_model.safetensors",
+      "size_bytes": 139512976,
+      "mtime_utc": "2026-12-29T11:13:54.662079+00:00",
+      "sha256": "2c7687aef956f1a11cd56e67cdf312fd369bdff81eeaefbb05303bd87714569c"
     },
     {
       "category": "trained_adapter_weights",
@@ -549,6 +787,13 @@
     },
     {
       "category": "trained_adapter_config",
+      "path": "runs/grpo_v6/adapter/adapter_config.json",
+      "size_bytes": 1242,
+      "mtime_utc": "2026-12-29T11:13:54.663581+00:00",
+      "sha256": "2b1d7817da09fbfc27b4f780402e9553a8fa448e96f307ae2587817cf483a324"
+    },
+    {
+      "category": "trained_adapter_config",
       "path": "runs/sft/adapter/adapter_config.json",
       "size_bytes": 1242,
       "mtime_utc": "2026-12-28T16:48:04.355976+00:00",
@@ -567,6 +812,27 @@
       "size_bytes": 1242,
       "mtime_utc": "2026-12-29T02:40:43.032655+00:00",
       "sha256": "c04a0252c1fd7ff907b98dd1b35501751fb94568f2d2d2ac60ac4955e2ece0e3"
+    },
+    {
+      "category": "backup_adapter_weights",
+      "path": "runs/adapter_backups/grpo_v5_adapter/adapter_model.safetensors",
+      "size_bytes": 139512976,
+      "mtime_utc": "2026-12-29T08:02:40.198121+00:00",
+      "sha256": "19295ce1da220cc3b74d840cb2acd4805373584759fd5d738efa7b5fcfcda2bb"
+    },
+    {
+      "category": "backup_adapter_weights",
+      "path": "runs/adapter_backups/sft_v2_adapter/adapter_model.safetensors",
+      "size_bytes": 69782384,
+      "mtime_utc": "2026-12-28T17:37:55.877753+00:00",
+      "sha256": "cd1b31933c1f13f193792b87c652cb8322e6ab1942efd6730d95ddaacbbb8803"
+    },
+    {
+      "category": "backup_adapter_weights",
+      "path": "runs/adapter_backups/sft_v3_adapter/adapter_model.safetensors",
+      "size_bytes": 139512976,
+      "mtime_utc": "2026-12-29T02:40:43.030652+00:00",
+      "sha256": "4b93b4562f839eb934d881774af6e5635095678fb1a3187d21befe35f3469fd2"
     },
     {
       "category": "base_model_config",

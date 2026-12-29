@@ -16,6 +16,9 @@
 
 # %%
 import csv, glob, hashlib, json, os, platform, re, time
+os.environ.setdefault("USE_HUB_KERNELS", "0")
+os.environ.setdefault("DISABLE_KERNEL_MAPPING", "1")
+os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import torch
@@ -127,7 +130,7 @@ def run_shard(k, tok, model, rows, order, answers, gens, t0):
             break
         idx = order[b:b + bs]
         try:
-            texts, lens = generate(tok, model, [rows[i]["question"] for i in idx])
+            texts, lens = generate(tok, model, [rows[i].get("question") or rows[i].get("prompt") or "" for i in idx])
         except Exception as exc:
             if not (isinstance(exc, torch.cuda.OutOfMemoryError) or "out of memory" in str(exc).lower()):
                 raise
@@ -154,7 +157,7 @@ def solve(input_path, output_path=OUTPUT):
     reps = REPLICAS or max(1, n_gpu)
     models = [load_model(k % n_gpu) for k in range(reps)]  # own tokenizer per replica (thread safety)
     print(f"{reps} model replica(s) on {n_gpu} GPU(s) loaded in {time.time() - t0:.0f}s; {len(rows)} puzzles")
-    order = sorted(range(len(rows)), key=lambda i: len(rows[i]["question"]))
+    order = sorted(range(len(rows)), key=lambda i: len(rows[i].get("question") or rows[i].get("prompt") or ""))
     answers, gens = {}, {}
     with ThreadPoolExecutor(reps) as ex:  # generate() releases the GIL inside CUDA kernels
         futs = [ex.submit(run_shard, k, *models[k], rows, order[k::reps], answers, gens, t0) for k in range(reps)]

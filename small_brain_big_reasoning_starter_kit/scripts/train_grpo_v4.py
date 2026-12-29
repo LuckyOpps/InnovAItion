@@ -66,7 +66,18 @@ def has_loop(text: str, repeats: int = 4) -> bool:
     return bool(lines) and max(Counter(lines).values()) >= repeats
 
 
-def compute_reward(text: str, n_tokens: int, gold: str, answer_type: str, max_comp_len: int, bad_penalty: float = 0.5) -> tuple[float, dict]:
+def compute_reward(
+    text: str,
+    n_tokens: int,
+    gold: str,
+    answer_type: str,
+    max_comp_len: int,
+    bad_penalty: float = 0.5,
+    fmt_bonus: float = 0.1,
+    empty_penalty: float | None = None,
+    loop_penalty: float | None = None,
+    trunc_penalty: float | None = None,
+) -> tuple[float, dict]:
     raw_ans = extract_answer(text)
     pred_norm = normalize_answer(raw_ans, answer_type)
     gold_norm = normalize_answer(gold, answer_type)
@@ -84,9 +95,17 @@ def compute_reward(text: str, n_tokens: int, gold: str, answer_type: str, max_co
     looped = has_loop(text, repeats=4)
     truncated = n_tokens >= max_comp_len
     empty = raw_ans.strip() == ""
-    bad = float(empty or looped or truncated)
 
-    reward = 1.0 * exact + 0.1 * fmt_ok - bad_penalty * bad
+    if empty_penalty is None and loop_penalty is None and trunc_penalty is None:
+        penalty = bad_penalty * float(empty or looped or truncated)
+    else:
+        penalty = (
+            (empty_penalty if empty_penalty is not None else bad_penalty) * float(empty)
+            + (loop_penalty if loop_penalty is not None else bad_penalty) * float(looped)
+            + (trunc_penalty if trunc_penalty is not None else bad_penalty) * float(truncated)
+        )
+
+    reward = 1.0 * exact + fmt_bonus * fmt_ok - penalty
     return reward, {
         "exact": exact,
         "fmt": fmt_ok,
@@ -184,6 +203,10 @@ def main():
     ap.add_argument("--lr", type=float, default=5e-6)
     ap.add_argument("--beta", type=float, default=0.02, help="KL penalty coefficient")
     ap.add_argument("--bad-penalty", type=float, default=0.5, help="penalty for empty, looped, or truncated rollout")
+    ap.add_argument("--fmt-bonus", type=float, default=0.1, help="strict ANSWER: line format bonus")
+    ap.add_argument("--empty-penalty", type=float, default=None, help="override penalty for empty answer")
+    ap.add_argument("--loop-penalty", type=float, default=None, help="override penalty for looped rollout")
+    ap.add_argument("--trunc-penalty", type=float, default=None, help="override penalty for truncated rollout")
     ap.add_argument("--weight-decay", type=float, default=0.01)
     ap.add_argument("--max-grad-norm", type=float, default=0.5)
     ap.add_argument("--seed", type=int, default=404)
@@ -299,7 +322,11 @@ def main():
             g_lens = lengths[s:e]
             g_rewards = []
             for t, l in zip(g_texts, g_lens):
-                rew, info = compute_reward(t, l, r["answer"], r["answer_type"], args.max_completion_len, bad_penalty=args.bad_penalty)
+                rew, info = compute_reward(
+                    t, l, r["answer"], r["answer_type"], args.max_completion_len,
+                    bad_penalty=args.bad_penalty, fmt_bonus=args.fmt_bonus,
+                    empty_penalty=args.empty_penalty, loop_penalty=args.loop_penalty, trunc_penalty=args.trunc_penalty,
+                )
                 g_rewards.append(rew)
                 agg["rollouts"] += 1
                 agg_sums["reward"] += rew

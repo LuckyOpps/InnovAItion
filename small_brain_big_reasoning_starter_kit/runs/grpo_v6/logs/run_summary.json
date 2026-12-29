@@ -1,0 +1,37 @@
+{
+  "gpus": [
+    "NVIDIA GeForce RTX 5080"
+  ],
+  "wall_seconds": 3059.0,
+  "gpu_hours": 0.85,
+  "prompts_seen": 360,
+  "informative_prompts": 203,
+  "skipped_zero_var": 157,
+  "global_steps": 102,
+  "final_reward_mean": 0.6447,
+  "final_exact_rate": 0.5273,
+  "final_fmt_rate": 0.9718,
+  "final_empty_rate": 0.0125,
+  "final_loop_rate": 0.0042,
+  "final_trunc_rate": 0.0083,
+  "mean_comp_tokens": 150.1,
+  "fam_exact": {
+    "arith": 0.183,
+    "blood": 0.789,
+    "calendar": 0.27,
+    "coding": 0.167,
+    "direction": 0.833,
+    "scheduling": 0.5,
+    "seating": 0.552,
+    "series": 0.79,
+    "unseen_bool": 0.987,
+    "unseen_fallacy": 0.778,
+    "unseen_lies": 0.638,
+    "unseen_sort": 0.542,
+    "unseen_track": 0.517,
+    "unseen_zebra": 0.618
+  },
+  "weight_sha256": {
+    "adapter\\adapter_model.safetensors": "2c7687aef956f1a11cd56e67cdf312fd369bdff81eeaefbb05303bd87714569c"
+  }
+}

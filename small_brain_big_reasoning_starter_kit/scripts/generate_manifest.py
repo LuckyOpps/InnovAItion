@@ -58,9 +58,11 @@ def main():
     # Active adapter files (and backup adapter safetensors if present)
     add_pattern("weights/adapter/*", "active_adapter")
     add_pattern("weights/adapter/**/*", "active_adapter", recursive=True)
-    # Also hash trained adapter safetensors/configs in runs/
+    # Also hash trained adapter safetensors/configs in runs/ and adapter_backups/
     add_pattern("runs/*/adapter/adapter_model.safetensors", "trained_adapter_weights")
     add_pattern("runs/*/adapter/adapter_config.json", "trained_adapter_config")
+    add_pattern("runs/adapter_backups/*/adapter/adapter_model.safetensors", "backup_adapter_weights")
+    add_pattern("runs/adapter_backups/*/adapter_model.safetensors", "backup_adapter_weights")
     # Base model metadata + safetensors (from existing run_info if huge, or hash directly)
     add_pattern("weights/base/config.json", "base_model_config")
     add_pattern("weights/base/model.safetensors.index.json", "base_model_config")

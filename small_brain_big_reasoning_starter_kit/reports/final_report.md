@@ -1,19 +1,21 @@
 # Small Brain, Big Reasoning: Balanced SFT + RLVR/GRPO of Qwen3-1.7B
 
 **Innov-AI-tion 2027 · Elan & nVision 2027, IIT Hyderabad · Epoch, IITH**  
-**Repository:** `LuckyOpps/InnovAItion` (restore tag `sft_v3-final` at `cf9e302`)  
+**Repository:** `LuckyOpps/InnovAItion` (tags: `grpo_v6-final`, `sft_v3-final`)  
 **Hardware:** Single NVIDIA GeForce RTX 5080 (16 GB VRAM, Windows, Python 3.12.10, PyTorch `2.11.0+cu128`, `transformers 5.27.1`, `peft 0.22.0`)
 
 ---
 
 ## 1. Executive Summary
 
-We fine-tune `Qwen/Qwen3-1.7B` (`1,720,574,976` merged parameters — strictly under the `2,000,000,000` competition cap) in two stages: (1) balanced multi-family LoRA SFT (`sft_v3`, rank 32, `20,000` unique zero-leakage puzzles), followed by (2) pure-PyTorch dual-adapter **GRPO / RLVR** (`grpo_v5`) with verifiable exact-match rewards, strict `ANSWER:` format bonus, and anti-loop/truncation penalty on `1,200` fresh RL prompts (`data/train_v5_rl.jsonl`, zero dev and zero `train_v3` overlap). Starting from an audited zero-shot baseline of **`0.4760`** on `dev200` (`4` empty answers, `blood` = `0.240`, `arith` = `0.712`), our promoted **`grpo_v5`** adapter achieves:
+We fine-tune `Qwen/Qwen3-1.7B` (`1,720,574,976` merged parameters — strictly under the `2,000,000,000` competition cap) in three stages: (1) balanced multi-family LoRA SFT (`sft_v3`, rank 32, `20,000` zero-leakage puzzles), (2) dual-adapter **GRPO / RLVR** (`grpo_v5`, `1,200` fresh RL prompts), and (3) targeted **3-split RLVR refinement** (`grpo_v6`, `data/train_grpo_v6.jsonl`, `1,180` zero-leakage prompts with tightened per-cause penalties for empty `-1.2`, loop `-1.2`, truncation `-1.0`, and strict `ANSWER:` bonus `+0.15`). Starting from an audited zero-shot `dev200` baseline of **`0.4760`**, our promoted **`grpo_v6`** adapter achieves:
 
-- **`dev200` macro objective:** **`0.8827`** (`+0.4067` vs zero-shot, **`+0.0307`** vs `sft_v3`), `arith`: `109/125` (`0.872`), `blood`: `67/75` (`0.893`), `1/200` empty, mean `105.8` tok/puzzle, `74.0 s`, `validate.py`: **`VALID`**.
-- **Full `data/dev.jsonl` (1,000 puzzles, 8 families):** **`0.6550`** macro objective (`+0.0070` vs `sft_v3` `0.6480`, **`+0.1240`** vs `sft_v2` `0.5310`), **`blood`: `111/125` (`0.888`)**, **`arith`: `109/125` (`0.872`)**, **`calendar`: `73/125` (`0.584`)**, `16/1,000` empty answers, mean `171.1` tok/puzzle, `validate.py`: **`VALID`**.
-- **Actual 1,000-puzzle inference runtime (`out_final_dev`):** **`652.4 s` (`10.9 min`)** on a single RTX 5080 — **`11×` under the 120-minute competition limit** (official-style command `solve.py --weights-dir weights`).
-- **Active adapter weight SHA-256** (`weights/adapter/adapter_model.safetensors`): `19295ce1da220cc3b74d840cb2acd4805373584759fd5d738efa7b5fcfcda2bb` (prior `sft_v3` backed up at `runs/adapter_backups/sft_v3_adapter/`, SHA-256 `4b93b456...`).
+- **Local 3-split competition metric (`S = seen^0.3 × harder^0.3 × unseen^0.4`):** **`0.5406`** (**`+0.0183`** vs `grpo_v5` `0.5223`, **`+0.0276`** vs `sft_v3` `0.5130`), **`VALID` on all 3 splits**.
+  - `seen` (`data/dev.jsonl`, 1,000): **`0.6510`** (`14` empty, `168.6` tok, `VALID`)
+  - `harder` (`data/eval_harder_local.jsonl`, 240, d4–d5): **`0.3833`** (`7` empty vs `26` in `v5`, `221.5` tok, `VALID`)
+  - `unseen` (`data/eval_unseen_local.jsonl`, 240, BBH + Zebra): **`0.6087`** (**`+0.0484`** vs `v5`, `6` empty, `144.9` tok, `VALID`)
+- **Reliability & runtime:** Total empty answers cut **`-49.1%`** (`53 → 27`), loops cut **`-31.3%`** (`32 → 22`), truncations cut **`-77.3%`** (`22 → 5`), weighted mean `173.3` tok/puzzle, projected 2,000-puzzle runtime **`39.6 min`** (`3×` under the 120-minute cap; `solve.py` kept at verified `float16`).
+- **Active adapter weight SHA-256** (`weights/adapter/adapter_model.safetensors`): `2c7687aef956f1a11cd56e67cdf312fd369bdff81eeaefbb05303bd87714569c` (backups preserved untouched: `grpo_v5` `19295ce1...`, `sft_v3` `4b93b456...`).
 
 ---
 
@@ -135,7 +137,17 @@ To probe generalization beyond `data/dev.jsonl`, we ran 4 hand-written unseen pr
 - **`unseen-arith-1`** (*Pipe A 12h, Pipe B 36h, 6h together then Pipe A closed*, expected `18`): `sft_v3` answered `114` (`118` tok) by inverting `(1/3) / (1/36)` into `3 * 36 = 108` — a concise-SFT over-compression tradeoff vs base zero-shot's correct `18` (`306` tok).
 - **`unseen-series-1`** (`97` in `80` tok vs `225` tok) and **`unseen-sched-1`** (`Wednesday` in `72` tok vs `178` tok): both stayed accurate and `2.5×–2.8×` shorter with `sft_v3`.
 
-`grpo_v5` is promoted as the active submission adapter (`weights/adapter/`, SHA-256 `19295ce1da220cc3b74d840cb2acd4805373584759fd5d738efa7b5fcfcda2bb`), with `sft_v3` preserved untouched at `runs/adapter_backups/sft_v3_adapter/` (`4b93b456...`, Git tag `sft_v3-final`). Full compliance verified: **`1,720,574,976`** merged parameters (`< 2,000,000,000`), **`10.9 min`** actual 1,000-puzzle runtime (`< 120 min`), **`0.6550`** on full `data/dev.jsonl` (**`0.8827`** on `dev200`), and `validate.py` passing **`VALID`**.
+`grpo_v6` is frozen as the active submission adapter (`weights/adapter/`, SHA-256 `2c7687aef956f1a11cd56e67cdf312fd369bdff81eeaefbb05303bd87714569c`, tag `grpo_v6-final`), with both prior adapters preserved untouched at `runs/adapter_backups/grpo_v5_adapter/` (`19295ce1...`) and `runs/adapter_backups/sft_v3_adapter/` (`4b93b456...`, tag `sft_v3-final`). Full compliance verified: **`1,720,574,976`** merged parameters (`< 2,000,000,000`), **`39.6 min`** projected 2,000-puzzle runtime (`< 120 min`), **`S = 0.5406`** (`seen: 0.6510`, `harder: 0.3833`, `unseen: 0.6087`), `solve.py` kept at verified `float16`, and `validate.py` passing **`VALID`** on all 3 splits.
+
+### 3-Split Final Benchmark (`S = seen^0.3 × harder^0.3 × unseen^0.4`)
+
+| Model | `seen` (0.3) | `harder` (0.3) | `unseen` (0.4) | **Combined `S`** | Empty (`s/h/u`, tot) | Loops (tot) | Trunc (tot) | Mean Tok | Proj 2,000 (min) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `sft_v3` | `0.6480` | `0.3792` | `0.5402` | `0.5130` | 8/12/14 (`34`) | `26` | `8` | 178.4 | `25.6` |
+| `grpo_v5` | **`0.6550`** | `0.3792` | `0.5603` | `0.5223` | 16/26/11 (`53`) | `32` | `22` | 185.9 | `35.3` |
+| **`grpo_v6` (active)** | `0.6510` | **`0.3833`** | **`0.6087`** | **`0.5406`** | 14/7/6 (**`27`**) | **`22`** | **`5`** | **`173.3`** | **`39.6`** |
+
+- **`grpo_v6` training (`runs/grpo_v6/`, `data/train_grpo_v6.jsonl`):** `1,180` unique prompts (`0` overlap with all 7 eval files), `360` prompts / `2,160` rollouts (`203` informative = `56.4%`, `102` steps, `3,059.0 s`), `reward: +0.295 → +0.645`, `exact: 0.389 → 0.527`, `empty: 0.100 → 0.013`, `loop: 0.044 → 0.004`, `trunc: 0.056 → 0.008`, `kl: 0.0007 → 0.0099`. Full breakdown in `reports/grpo_v6_vs_v5.md`.
 
 ---
 
@@ -153,7 +165,8 @@ To probe generalization beyond `data/dev.jsonl`, we ran 4 hand-written unseen pr
 |---|---:|---|
 | `weights/base/model-00001-of-00002.safetensors` | 3,441,185,608 | `169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5` |
 | `weights/base/model-00002-of-00002.safetensors` | 622,329,984 | `912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9` |
-| `weights/adapter/adapter_model.safetensors` (`grpo_v5`) | 139,512,976 | `19295ce1da220cc3b74d840cb2acd4805373584759fd5d738efa7b5fcfcda2bb` |
+| `weights/adapter/adapter_model.safetensors` (`grpo_v6`) | 139,512,976 | `2c7687aef956f1a11cd56e67cdf312fd369bdff81eeaefbb05303bd87714569c` |
+| `runs/adapter_backups/grpo_v5_adapter/adapter_model.safetensors` | 139,512,976 | `19295ce1da220cc3b74d840cb2acd4805373584759fd5d738efa7b5fcfcda2bb` |
 | `runs/adapter_backups/sft_v3_adapter/adapter_model.safetensors` | 139,512,976 | `4b93b4562f839eb934d881774af6e5635095678fb1a3187d21befe35f3469fd2` |
 | `runs/grpo_v4/adapter/adapter_model.safetensors` | 139,512,976 | `57211c16c5660674ecbbe987d6f93a71a5ed2b0a77e9ec07c43c89717afe2388` |
 | `out_grpo_v5/predictions.csv` (`dev200`, `0.8827`) | 5,309 | `97f016e90fcc17660bc7aa773cbff71e5ebcfe6304d5cf941764e1b9c955ca5c` |

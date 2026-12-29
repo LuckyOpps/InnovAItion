@@ -54,11 +54,24 @@ $env:HF_HUB_DISABLE_SYMLINKS_WARNING="1"
 ```
 Both `solve.py` and `train_sft.py` now explicitly use UTF-8 file I/O. Merged parameter count at inference is **`1,720,574,976`** (strictly under the `2,000,000,000` cap; unmerged LoRA training counts: `sft_v2` rank-16 = `1,738,007,552`, `sft_v3` rank-32 = `1,755,440,128`).
 
-### Winning Adapter: `grpo_v5` (`weights/adapter/`)
-- **`dev200`**: **`0.8827`** (`arith`: 109/125 = `0.872`, `blood`: 67/75 = `0.893`, `1` empty, `74.0s`, `VALID`)
-- **Full `data/dev.jsonl` (1,000 puzzles, 8 families)**: **`0.6550`** (`+0.0070` over `sft_v3`, **`+0.1240`** over `sft_v2`, `16` empty, `VALID`, **`652.4s` = `10.9 min`** verified in `out_final_dev/`)
-- Active adapter SHA-256 (`weights/adapter/adapter_model.safetensors`): `19295ce1da220cc3b74d840cb2acd4805373584759fd5d738efa7b5fcfcda2bb`
-- Prior `sft_v3` backup preserved untouched at `runs/adapter_backups/sft_v3_adapter/` (SHA-256 `4b93b4562f839eb934d881774af6e5635095678fb1a3187d21befe35f3469fd2`, Git tag `sft_v3-final`).
+### Winning Adapter: `grpo_v6` (`weights/adapter/`, tag `grpo_v6-final`)
+- **Local 3-split competition metric (`S = seen^0.3 × harder^0.3 × unseen^0.4`):** **`0.5406`** (**`+0.0183`** vs `grpo_v5` `0.5223`, **`+0.0276`** vs `sft_v3` `0.5130`)
+  - `seen` (`data/dev.jsonl`, 1,000): **`0.6510`** (`14` empty, `168.6` tok, `VALID`)
+  - `harder` (`data/eval_harder_local.jsonl`, 240, d4–d5): **`0.3833`** (`7` empty vs `26` in `v5`, `221.5` tok, `VALID`)
+  - `unseen` (`data/eval_unseen_local.jsonl`, 240, BBH + Zebra): **`0.6087`** (`+0.0484` vs `v5`, `6` empty, `144.9` tok, `VALID`)
+- **Reliability & runtime:** Total empty answers cut **`-49.1%`** (`53 → 27`), loops cut **`-31.3%`** (`32 → 22`), truncations cut **`-77.3%`** (`22 → 5`), weighted mean `173.3` tok/puzzle, projected 2,000-puzzle runtime **`39.6 min`** (`3×` under 120-min limit).
+- **Active adapter SHA-256** (`weights/adapter/adapter_model.safetensors`): `2c7687aef956f1a11cd56e67cdf312fd369bdff81eeaefbb05303bd87714569c`
+- **Backups preserved untouched:**
+  - `runs/adapter_backups/grpo_v5_adapter/` (`19295ce1da220cc3b74d840cb2acd4805373584759fd5d738efa7b5fcfcda2bb`)
+  - `runs/adapter_backups/sft_v3_adapter/` (`4b93b4562f839eb934d881774af6e5635095678fb1a3187d21befe35f3469fd2`, Git tag `sft_v3-final`)
+
+### 3-Split Headline Comparison (`S = seen^0.3 × harder^0.3 × unseen^0.4`)
+
+| Model | `seen` (0.3) | `harder` (0.3) | `unseen` (0.4) | **Combined `S`** | Empty (`s/h/u`, tot) | Mean Tok | Wall s (1,480) | Proj 2,000 (min) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `sft_v3` | `0.6480` | `0.3792` | `0.5402` | `0.5130` | 8/12/14 (`34`) | 178.4 | 1,137 | `25.6` |
+| `grpo_v5` | **`0.6550`** | `0.3792` | `0.5603` | `0.5223` | 16/26/11 (`53`) | 185.9 | 1,569 | `35.3` |
+| **`grpo_v6`** | `0.6510` | **`0.3833`** | **`0.6087`** | **`0.5406`** | 14/7/6 (**`27`**) | **`173.3`** | 1,757 | **`39.6`** |
 
 ### Side-by-Side Ablation Results
 
