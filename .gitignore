@@ -22,6 +22,7 @@ small_brain_big_reasoning_starter_kit/runs/adapter_backups/
 
 # Generated datasets & local eval output folders (reproducible via scripts)
 small_brain_big_reasoning_starter_kit/data/train_v2.jsonl
+small_brain_big_reasoning_starter_kit/data/train_v3.jsonl
 small_brain_big_reasoning_starter_kit/dev200.jsonl
 small_brain_big_reasoning_starter_kit/dev200_inputs.jsonl
 small_brain_big_reasoning_starter_kit/dev_inputs.jsonl

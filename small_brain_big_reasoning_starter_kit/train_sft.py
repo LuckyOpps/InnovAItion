@@ -99,9 +99,14 @@ def main():
     ap.add_argument("--epochs", type=float, default=1.0)
     ap.add_argument("--lr", type=float, default=2e-4)
     ap.add_argument("--rank", type=int, default=16)
+    ap.add_argument("--lora-alpha", type=int, default=None, help="defaults to 2 * rank")
+    ap.add_argument("--lora-dropout", type=float, default=0.0)
+    ap.add_argument("--weight-decay", type=float, default=0.0)
+    ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--max-len", type=int, default=1536)
     ap.add_argument("--micro-bs", type=int, default=8)
     ap.add_argument("--grad-accum", type=int, default=2)
+    ap.add_argument("--group-by-length", action="store_true", help="bucket similar sequence lengths to cut padding and VRAM spikes")
     ap.add_argument("--bf16", action="store_true", help="use bf16 instead of fp16 (only on GPUs that support it)")
     args = ap.parse_args()
     t_start = time.time()
@@ -112,7 +117,7 @@ def main():
         tok.pad_token = tok.eos_token
 
     rows = [json.loads(l) for l in open(args.train, encoding="utf-8-sig") if l.strip()]
-    random.Random(0).shuffle(rows)
+    random.Random(args.seed).shuffle(rows)
     rows = rows[: args.n]
 
     def encode(r):
@@ -148,18 +153,27 @@ def main():
     model = AutoModelForCausalLM.from_pretrained(args.model, device_map={"": 0}, **{dtype_kw: dtype})
     model.gradient_checkpointing_enable()
     model.enable_input_require_grads()
+    lora_alpha = args.lora_alpha if args.lora_alpha is not None else 2 * args.rank
     model = get_peft_model(model, LoraConfig(
-        r=args.rank, lora_alpha=2 * args.rank, lora_dropout=0.0, task_type="CAUSAL_LM",
+        r=args.rank, lora_alpha=lora_alpha, lora_dropout=args.lora_dropout, task_type="CAUSAL_LM",
         target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]))
     for _, p in model.named_parameters():
         if p.requires_grad:
             p.data = p.data.float()  # fp32 master weights for LoRA params
     model.print_trainable_parameters()
 
+    group_kw = {}
+    if args.group_by_length:
+        group_kw = (
+            {"train_sampling_strategy": "group_by_length", "length_column_name": "length"}
+            if tf_ver >= (5, 0)
+            else {"group_by_length": True, "length_column_name": "length"}
+        )
     targs = TrainingArguments(
         output_dir=os.path.join(args.out, "ckpt"), per_device_train_batch_size=args.micro_bs,
         gradient_accumulation_steps=args.grad_accum, learning_rate=args.lr, num_train_epochs=args.epochs,
-        lr_scheduler_type="cosine", logging_steps=25, save_strategy="no", **warmup,
+        lr_scheduler_type="cosine", logging_steps=25, save_strategy="no", **warmup, **group_kw,
+        weight_decay=args.weight_decay, seed=args.seed,
         fp16=not args.bf16, bf16=args.bf16, report_to=[], remove_unused_columns=False, dataloader_num_workers=0)
     t0 = time.time()
     trainer = Trainer(model=model, args=targs, train_dataset=ListDS(enc), data_collator=collate)

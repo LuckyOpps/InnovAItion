@@ -26,7 +26,7 @@ BASE_MODEL = "/kaggle/input/YOUR-BASE-MODEL"     # e.g. an attached copy of Qwen
 ADAPTER = "/kaggle/input/YOUR-ADAPTER"           # set to None for zero-shot
 OUTPUT = "/kaggle/working/predictions.csv"
 MAX_NEW_TOKENS = 1024                            # tokens beyond 1,024 are never read by the scorer
-BATCH = 48                                       # halved automatically on CUDA out-of-memory
+BATCH = 24                                       # halved automatically on CUDA out-of-memory
 TIME_LIMIT_S = 110 * 60                          # stop starting new batches after this (limit 120 min); files are still written
 REPLICAS = None                                  # None = one model copy per visible GPU
 LOOP_REPEATS = 4                                 # stop a sequence once one reasoning line repeats this often (0 = off)
@@ -128,7 +128,9 @@ def run_shard(k, tok, model, rows, order, answers, gens, t0):
         idx = order[b:b + bs]
         try:
             texts, lens = generate(tok, model, [rows[i]["question"] for i in idx])
-        except torch.cuda.OutOfMemoryError:
+        except Exception as exc:
+            if not (isinstance(exc, torch.cuda.OutOfMemoryError) or "out of memory" in str(exc).lower()):
+                raise
             torch.cuda.empty_cache()
             if bs == 1:
                 raise

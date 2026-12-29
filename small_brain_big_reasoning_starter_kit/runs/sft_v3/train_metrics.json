@@ -1,0 +1,16 @@
+{
+ "model": "weights/base",
+ "n": 20000,
+ "epochs": 1.0,
+ "seconds": 2278.772536277771,
+ "train_loss": 0.09632211122512817,
+ "tokens_per_s": 3006.4944574024316,
+ "seq_stats": {
+  "mean": 342.55585,
+  "max": 1043,
+  "truncated": 0,
+  "total_tokens": 6851117
+ },
+ "gpu": "NVIDIA GeForce RTX 5080",
+ "dtype": "torch.bfloat16"
+}

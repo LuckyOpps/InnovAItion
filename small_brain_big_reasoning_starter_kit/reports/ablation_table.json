@@ -85,7 +85,35 @@
       "transformers": "5.27.1"
     },
     {
-      "name": "out_sft_v2_dev1000",
+      "name": "out_sft_v3",
+      "out_dir": "out_sft_v3",
+      "labels": "dev200.jsonl",
+      "adapter": "weights\\adapter",
+      "n_params": 1720574976,
+      "n_puzzles": 200,
+      "objective": 0.852,
+      "families": {
+        "arith": {
+          "correct": 108,
+          "total": 125,
+          "acc": 0.864
+        },
+        "blood": {
+          "correct": 63,
+          "total": 75,
+          "acc": 0.84
+        }
+      },
+      "empty_answers": 0,
+      "mean_generated_tokens": 105.02,
+      "wall_seconds": 186.3,
+      "projected_1000_minutes": 15.5,
+      "gpu": "NVIDIA GeForce RTX 5080",
+      "torch": "2.11.0+cu128",
+      "transformers": "5.27.1"
+    },
+    {
+      "name": "out_sft_v2_dev",
       "out_dir": "out_sft_v2_dev",
       "labels": "data/dev.jsonl",
       "adapter": "weights\\adapter",
@@ -138,6 +166,64 @@
       "mean_generated_tokens": 174.09,
       "wall_seconds": 1780.2,
       "projected_1000_minutes": 29.7,
+      "gpu": "NVIDIA GeForce RTX 5080",
+      "torch": "2.11.0+cu128",
+      "transformers": "5.27.1"
+    },
+    {
+      "name": "out_sft_v3_dev",
+      "out_dir": "out_sft_v3_dev",
+      "labels": "data/dev.jsonl",
+      "adapter": "weights\\adapter",
+      "n_params": 1720574976,
+      "n_puzzles": 1000,
+      "objective": 0.648,
+      "families": {
+        "arith": {
+          "correct": 108,
+          "total": 125,
+          "acc": 0.864
+        },
+        "blood": {
+          "correct": 101,
+          "total": 125,
+          "acc": 0.808
+        },
+        "calendar": {
+          "correct": 68,
+          "total": 125,
+          "acc": 0.544
+        },
+        "coding": {
+          "correct": 60,
+          "total": 125,
+          "acc": 0.48
+        },
+        "direction": {
+          "correct": 97,
+          "total": 125,
+          "acc": 0.776
+        },
+        "scheduling": {
+          "correct": 42,
+          "total": 125,
+          "acc": 0.336
+        },
+        "seating": {
+          "correct": 64,
+          "total": 125,
+          "acc": 0.512
+        },
+        "series": {
+          "correct": 108,
+          "total": 125,
+          "acc": 0.864
+        }
+      },
+      "empty_answers": 8,
+      "mean_generated_tokens": 168.77,
+      "wall_seconds": 466.8,
+      "projected_1000_minutes": 7.8,
       "gpu": "NVIDIA GeForce RTX 5080",
       "torch": "2.11.0+cu128",
       "transformers": "5.27.1"
