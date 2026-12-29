@@ -1,0 +1,13 @@
+# Minimal runtime/training dependencies (verified in .venv312, Python 3.12.10)
+# Local CUDA build used: torch==2.11.0+cu128
+torch==2.11.0
+transformers==5.27.1
+peft==0.22.0
+accelerate==1.16.0
+safetensors==0.8.0
+tokenizers==0.23.3
+numpy==2.5.5
+pyyaml==6.0.5
+tqdm==4.70.2
+# Optional: only needed for Hugging Face dataset download in scripts/build_local_unseen_eval.py
+datasets==5.2.0

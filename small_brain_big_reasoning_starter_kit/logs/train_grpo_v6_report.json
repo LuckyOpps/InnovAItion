@@ -1,0 +1,39 @@
+{
+  "out_file": "data/train_grpo_v6.jsonl",
+  "seed": 606,
+  "total_prompts": 1180,
+  "leakage_hits_against_all_eval_sets": 0,
+  "checked_eval_files": [
+    "data/dev.jsonl",
+    "dev200.jsonl",
+    "dev200_inputs.jsonl",
+    "data/dev_unlabeled.jsonl",
+    "data/eval_harder_local.jsonl",
+    "data/eval_unseen_local.jsonl",
+    "data/eval_advanced_puzzles.jsonl"
+  ],
+  "counts_by_source": {
+    "synth_arith_hard_v6": 100,
+    "synth_blood_nested_rl": 50,
+    "synth_calendar_v6": 90,
+    "synth_coding_v6": 100,
+    "synth_unseen_v6": 360,
+    "train_unused_replay": 480
+  },
+  "counts_by_family": {
+    "arith": 100,
+    "blood": 110,
+    "calendar": 140,
+    "coding": 150,
+    "direction": 40,
+    "scheduling": 100,
+    "seating": 100,
+    "series": 80,
+    "unseen_bool": 60,
+    "unseen_fallacy": 40,
+    "unseen_lies": 80,
+    "unseen_sort": 60,
+    "unseen_track": 60,
+    "unseen_zebra": 60
+  }
+}

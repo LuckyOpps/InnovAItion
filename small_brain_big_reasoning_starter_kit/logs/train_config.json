@@ -1,0 +1,35 @@
+{
+  "command": "scripts/train_grpo_v4.py --base weights/base --init-adapter runs/grpo_v5/adapter --prompts data/train_grpo_v6.jsonl --out runs/grpo_v6 --num-generations 6 --prompt-batch 1 --grad-accum-prompts 2 --max-prompts 360 --max-completion-len 768 --temperature 0.95 --top-p 0.95 --lr 8e-6 --beta 0.03 --fmt-bonus 0.15 --empty-penalty 1.2 --loop-penalty 1.2 --trunc-penalty 1.0 --seed 606 --log-every 15",
+  "args": {
+    "base": "weights/base",
+    "init_adapter": "runs/grpo_v5/adapter",
+    "prompts": "data/train_grpo_v6.jsonl",
+    "out": "runs/grpo_v6",
+    "num_generations": 6,
+    "prompt_batch": 1,
+    "grad_accum_prompts": 2,
+    "max_prompts": 360,
+    "max_completion_len": 768,
+    "temperature": 0.95,
+    "top_p": 0.95,
+    "lr": 8e-06,
+    "beta": 0.03,
+    "bad_penalty": 0.5,
+    "fmt_bonus": 0.15,
+    "empty_penalty": 1.2,
+    "loop_penalty": 1.2,
+    "trunc_penalty": 1.0,
+    "weight_decay": 0.01,
+    "max_grad_norm": 0.5,
+    "seed": 606,
+    "log_every": 15
+  },
+  "versions": {
+    "python": "3.12.10",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.27.1",
+    "peft": "0.22.0"
+  },
+  "init_adapter_sha256": "19295ce1da220cc3b74d840cb2acd4805373584759fd5d738efa7b5fcfcda2bb",
+  "est_steps": 135
+}
