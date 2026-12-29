@@ -110,6 +110,16 @@ Across the full progression, short-circuiting and truncation errors collapsed:
   2. **Mild `blood` trade-off (`0.864 → 0.808`):** Relative share of `blood` dropped from `42.0%` (`v2`) to `17.2%` (`v3`) to fund the 6 weaker families. The `24` remaining errors are concentrated in difficulty 3 (`15/24`), led by `generation_flip` (`17`), `inlaw_vs_blood_swap` (`3`), `inverse_direction_swap` (`2`), `collateral_vs_direct` (`1`), and `invalid_vocab_or_format` (`1`, predicting `"sibling"`). Maternal/paternal side swaps and truncations are both **`0/125`**.
   3. **Unseen-family generalization:** The hidden-test objective weights `seen^0.3 × harder^0.3 × unseen^0.4`. Balancing all 8 families with weight decay (`0.01`) mitigates single-family collapse, though zero-shot fallback / broader instruction diversity remains untested on true unseen families.
 
+### Out-of-Distribution Smoke Test & Limitations
+
+To probe generalization beyond `data/dev.jsonl`, we ran 4 hand-written unseen prompts side-by-side (base zero-shot vs locked `sft_v3`, `fp16` on `cuda:0`):
+
+- **`unseen-blood-1`** (*"the wife of the father of my wife's brother"*, expected `mother-in-law`): `sft_v3` answered `daughter-in-law` (`70` tok) by dropping the `"father of"` hop and flipping generation (`wife's brother → son`), while base zero-shot answered `sister` (`14` tok).
+- **`unseen-arith-1`** (*Pipe A 12h, Pipe B 36h, 6h together then Pipe A closed*, expected `18`): `sft_v3` answered `114` (`118` tok) by inverting `(1/3) / (1/36)` into `3 * 36 = 108` — a concise-SFT over-compression tradeoff vs base zero-shot's correct `18` (`306` tok).
+- **`unseen-series-1`** (`97` in `80` tok vs `225` tok) and **`unseen-sched-1`** (`Wednesday` in `72` tok vs `178` tok): both stayed accurate and `2.5×–2.8×` shorter with `sft_v3`.
+
+`sft_v3` remains locked as the promoted submission adapter (`weights/adapter/`, SHA-256 `4b93b4562f839eb934d881774af6e5635095678fb1a3187d21befe35f3469fd2`) with full compliance verified: **`1,720,574,976`** merged parameters (`< 2,000,000,000`), **`7.8 min`** actual 1,000-puzzle runtime (`< 120 min`), **`0.6480`** on full `data/dev.jsonl`, and `validate.py` passing **`VALID`**.
+
 ---
 
 ## 5. Reproducibility, Compliance & Integrity Hashes
